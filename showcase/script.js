@@ -78,6 +78,7 @@ async function loadProjects(){
     const types = new Set(allProjects.map(p => p["Loại"]).filter(Boolean));
     animateCount("countTypes", types.size);
 
+    renderFeaturedProject(allProjects[0]);
     renderGrid();
   } catch(e){
     renderLoadError("Không thể kết nối Supabase.");
@@ -297,3 +298,18 @@ function esc(str){
   if(inMaintenance) return; // Dừng hẳn — không tải/gửi thêm bất kỳ dữ liệu nào khác
   loadProjects();
 })();
+
+function renderFeaturedProject(project) {
+  if (!project) return;
+  const featured = document.getElementById("featuredProject");
+  const image = document.getElementById("featuredProjectImage");
+  document.getElementById("featuredProjectTitle").textContent = project["Tên dự án"];
+  document.getElementById("featuredProjectDescription").textContent = project["Mô tả"] || "";
+  document.getElementById("featuredProjectOpen").onclick = () => openDetail(project.ID);
+  if (project["Ảnh thumbnail (URL)"]) {
+    image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+    image.src = project["Ảnh thumbnail (URL)"];
+    image.hidden = false;
+  }
+  featured.hidden = false;
+}

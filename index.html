@@ -1,608 +1,275 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Phatdatagency — Studio thiết kế web, profile, slide & dịch vụ mạng xã hội</title>
-
-<!-- SEO -->
-<meta name="description" content="Phatdatagency — Studio thiết kế Website, Tool, Slide, Profile chuyên nghiệp. Đặt cọc linh hoạt, thanh toán an toàn qua PayOS/VietQR, giao đúng hẹn.">
-<link rel="canonical" href="https://phatdatagency.id.vn/">
-
-<!-- Open Graph (Facebook, Zalo, Messenger...) -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="Phatdatagency — Studio thiết kế Website, Tool, Slide, Profile">
-<meta property="og:description" content="Đặt cọc linh hoạt, thanh toán an toàn qua PayOS/VietQR, giao đúng hẹn. Xem showcase các dự án đã thực hiện.">
-<meta property="og:url" content="https://phatdatagency.id.vn/">
-<meta property="og:image" content="https://phatdatagency.id.vn/og-image.png">
-<meta property="og:locale" content="vi_VN">
-
-<!-- Twitter Card -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Phatdatagency — Studio thiết kế Website, Tool, Slide, Profile">
-<meta name="twitter:description" content="Đặt cọc linh hoạt, thanh toán an toàn qua PayOS/VietQR, giao đúng hẹn.">
-<meta name="twitter:image" content="https://phatdatagency.id.vn/og-image.png">
-
-<!-- Favicon -->
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-<link rel="apple-touch-icon" href="/favicon.png">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<!doctype html>
+<html data-xmas-page="home" class="pda-noel" lang="vi">
+  <head>
+    <script defer src="/assets/js/christmas-welcome.js?v=3"></script>
+    <script async src="/assets/js/home-announcement.js"></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Phatdatagency | Phát triển phần mềm, Website, App & DVMXH</title>
+    <meta name="description" content="Phatdatagency phát triển phần mềm, website, ứng dụng và hỗ trợ dịch vụ mạng xã hội.">
+    <link rel="icon" href="/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/home-v4.css">
+  <link rel="stylesheet" href="/assets/christmas/theme.css?v=20261209">
+<meta name="theme-color" content="#123d32">
+<link rel="stylesheet" href="/assets/css/site-footer.css">
+    <link rel="stylesheet" href="/assets/css/home-support.css?v=3">
+    <link rel="stylesheet" href="/assets/christmas/welcome.css">
 </head>
-<body>
-<!-- ===================== MAINTENANCE MODE OVERLAY ===================== -->
-<div id="maintenanceOverlay" style="
-  display:none; position:fixed; inset:0; z-index:99999;
-  background:#121110; color:#F4EFE6;
-  font-family:'Inter',sans-serif;
-  display:none; align-items:center; justify-content:center; text-align:center; padding:24px;
-">
-  <div style="max-width:440px;">
-    <div style="font-size:52px; margin-bottom:16px;">🚧</div>
-    <h1 id="maintenanceOverlayTitle" style="font-family:'Fraunces',serif; font-size:26px; margin-bottom:12px;">Website đang bảo trì</h1>
-    <p id="maintenanceOverlayMsg" style="font-size:14.5px; color:#9C9284; line-height:1.7;">Chúng tôi đang nâng cấp hệ thống, vui lòng quay lại sau. Xin lỗi vì sự bất tiện này.</p>
-  </div>
-</div>
-
-
-<!-- ===================== END MAINTENANCE MODE OVERLAY ===================== -->
-
-
-<!-- OVERLAY CHÀO MỪNG KHÁCH HÀNG ƯU TIÊN -->
-<div class="vip-welcome-overlay" id="vipWelcomeOverlay">
-  <div class="vip-welcome-inner">
-    <div class="vip-welcome-crest">✨</div>
-    <div class="vip-welcome-tag">Khách hàng ưu tiên</div>
-    <div class="vip-welcome-name" id="vipWelcomeName">Chào mừng trở lại</div>
-    <div class="vip-welcome-line"></div>
-    <div class="vip-welcome-sub">Cảm ơn bạn đã đồng hành cùng Phatdatagency. Rất vui được phục vụ bạn hôm nay.</div>
-  </div>
-</div>
-
-<!-- ======================= MAIN PAGE ======================= -->
-<div id="main-page">
-
-<nav class="nav">
-  <div class="nav-inner">
-    <div class="logo">Phatdatagency<span class="dot">.</span></div>
-    <div class="nav-links">
-      <a href="#services">Dịch vụ</a>
-      <a href="#ai-slide">AI tạo slide</a>
-      <a href="/showcase/">Showcase</a>
-      <a href="#process">Quy trình</a>
-      <a href="#lookup">Tra cứu đơn</a>
-      <a href="/account/">Tài khoản</a>
-    </div>
-    <div class="nav-cta">
-      <a href="/account/" id="navAccountBtn" class="btn btn-ghost btn-sm" style="display:none;"></a>
-      <a href="/account/" id="navLoginBtn" class="btn btn-ghost btn-sm">Đăng nhập</a>
-      <button class="btn btn-primary btn-sm" onclick="openOrderModal()">Đặt đơn</button>
-    </div>
-  </div>
-</nav>
-
-<!-- HERO -->
-<header class="hero">
-  <div class="container hero-grid">
-    <div>
-      <div class="eyebrow">Studio thiết kế · Web / Profile / Slide</div>
-      <h1>Ý tưởng của bạn,<br><em>thành hình</em> rõ ràng.</h1>
-      <p class="hero-sub">Đặt đơn thiết kế website, hồ sơ năng lực hoặc bài thuyết trình chỉ trong vài phút. Theo dõi tiến trình bằng mã đơn, thanh toán bằng QR — mọi thứ minh bạch từ đầu đến cuối.</p>
-      <div class="hero-actions">
-        <button class="btn btn-primary" onclick="openOrderModal()">Bắt đầu đặt đơn →</button>
-        <a href="#lookup" class="btn btn-ghost">Tra cứu đơn hàng</a>
+  <body class="home-navy">
+    <header class="topbar">
+      <div class="wrap nav">
+        <a class="brand" href="/"><span class="brandmark">P</span> Phatdatagency<span class="purple">.</span></a>
+        <nav id="navLinks">
+          <a class="mobile-account-link" id="homeMobileAccountLink" href="/account/">Đăng nhập</a>
+          <a class="active" href="/">Trang chủ</a>
+          <a href="/dat-dich-vu/">Dịch vụ</a>
+          <a href="/showcase/">Dự án</a>
+          <a href="/builder/">Website Builder <small>Mới</small></a>
+          <a href="/dat-dich-vu/#bang-gia">Bảng giá</a>
+          <a href="#contact">Hỗ trợ</a>
+        </nav>
+        <div class="navright">
+          <a class="btn outline" id="homeAccountLink" href="/account/">Đăng nhập</a>
+          <button class="btn gold" data-open-start>Bắt đầu ngay →</button>
+          <button class="mobile-menu" id="mobileMenu" aria-label="Mở menu">☰</button>
+        </div>
       </div>
-      <div class="hero-meta">
-        <div>
-          <div class="stat-num">Đa dạng</div>
-          <div class="stat-label">DỊCH VỤ THIẾT KẾ</div>
+    </header>
+    <p class="xmas-greeting"><span aria-hidden="true">✦</span> Phatdatagency chúc bạn một mùa Giáng sinh an lành</p>
+    <main>
+      <section class="hero wrap">
+        <div class="hero-copy">
+          <span class="eyebrow">Digital Agency &amp; Tech Solution</span>
+          <h1>Giải pháp số cho <em>doanh nghiệp</em></h1>
+          <p>Thiết kế website, phát triển phần mềm và hỗ trợ tài khoản Facebook.</p>
+          <div class="actions">
+            <a class="btn gold" href="#services">Khám phá dịch vụ →</a>
+            <button class="btn outline" data-open-start>Nhận tư vấn</button>
+          </div>
+          <div class="perks">
+            <span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/></svg><b>Giải pháp toàn diện</b><small>Từ ý tưởng đến triển khai</small></span>
+            <span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6z"/><path d="m8 12 3 3 5-6"/></svg><b>Bảo mật &amp; an toàn</b><small>Tôn trọng quyền riêng tư</small></span>
+            <span><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2m0 6c0 3-4 3-7 3"/><rect x="2" y="11" width="5" height="9" rx="2"/><rect x="17" y="11" width="5" height="9" rx="2"/></svg><b>Hỗ trợ tận tâm</b><small>Đồng hành cùng bạn</small></span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img class="hero-image" src="/assets/christmas/hero.png" width="1536" height="1024" alt="Minh họa laptop và điện thoại với giao diện thiết kế website">
+        </div>
+      </section>
+      <section class="wrap section" id="services" aria-labelledby="coreServicesTitle">
+        <div class="section-head">
+          <span class="eyebrow">Dịch vụ trọng tâm</span>
+          <h2 id="coreServicesTitle">Chúng tôi có thể giúp gì?</h2>
+        </div>
+        <div class="core-service-banners">
+          <a class="core-service-banner" href="/dat-dich-vu/#phan-mem-ung-dung" aria-label="Khám phá dịch vụ phát triển phần mềm, Website và App">
+            <img src="/assets/banners/banner-phan-mem-website-app.png" width="1774" height="887" loading="lazy" decoding="async" alt="Phần mềm, Website & App — Giải pháp công nghệ theo yêu cầu. Khám phá dịch vụ.">
+          </a>
+          <a class="core-service-banner" href="/dat-dich-vu/#mang-xa-hoi" aria-label="Tư vấn dịch vụ Facebook: mở khóa tài khoản, khôi phục bị hack, xác minh doanh nghiệp và tích xanh">
+            <img src="/assets/banners/banner-dich-vu-facebook.png" width="1774" height="887" loading="lazy" decoding="async" alt="Dịch vụ Facebook — Mở khóa tài khoản, khôi phục bị hack, xác minh doanh nghiệp và tích xanh. Tư vấn ngay.">
+          </a>
+        </div>
+      </section>
+
+      <section class="wrap builder-banner">
+        <div class="builder-illustration">
+          <div class="mini-browser">
+            <div>● ● ●</div>
+            <strong>▧</strong>
+          </div>
+          <b>P</b>
         </div>
         <div>
-          <div class="stat-num">24h</div>
-          <div class="stat-label">PHẢN HỒI BÁO GIÁ</div>
+          <span class="eyebrow yellow">Sản phẩm nổi bật</span>
+          <h2>Website Builder</h2>
+          <p>Tự thiết kế website từ một mẫu có sẵn.</p>
         </div>
-        <div>
-          <div class="stat-num">AI</div>
-          <div class="stat-label">DÀN SLIDE TỰ ĐỘNG</div>
+
+        <a class="btn gold" href="/builder/">Dùng thử ngay →</a>
+      </section>
+
+      <section class="wrap section compact">
+        <div class="section-head">
+          <span class="eyebrow">Vì sao chọn Phatdatagency?</span>
+          <h2>Năng lực & cam kết của chúng tôi</h2>
         </div>
-      </div>
-    </div>
-
-    <div class="hero-art">
-      <div class="hero-art-bar"><span></span><span></span><span></span></div>
-      <div class="hero-art-canvas">
-        <svg viewBox="0 0 360 380" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- browser frame sketch -->
-          <rect class="sketch-path" x="30" y="30" width="300" height="200" rx="8"/>
-          <rect class="fill-block" x="30" y="30" width="300" height="34" rx="8" fill="var(--paper-deep)" style="animation-delay:0s"/>
-          <circle class="fill-block" cx="48" cy="47" r="4" fill="#D8D0BF" style="animation-delay:.1s"/>
-          <circle class="fill-block" cx="62" cy="47" r="4" fill="#D8D0BF" style="animation-delay:.15s"/>
-          <circle class="fill-block" cx="76" cy="47" r="4" fill="#D8D0BF" style="animation-delay:.2s"/>
-
-          <rect class="sketch-path" x="50" y="86" width="140" height="14" rx="3" style="animation-delay:.3s"/>
-          <rect class="fill-block" x="50" y="86" width="140" height="14" rx="3" fill="var(--ink)" style="animation-delay:1.1s"/>
-          <rect class="sketch-path" x="50" y="110" width="220" height="8" rx="2" style="animation-delay:.4s"/>
-          <rect class="fill-block" x="50" y="110" width="220" height="8" rx="2" fill="var(--line)" style="animation-delay:1.2s"/>
-          <rect class="sketch-path" x="50" y="126" width="180" height="8" rx="2" style="animation-delay:.5s"/>
-          <rect class="fill-block" x="50" y="126" width="180" height="8" rx="2" fill="var(--line)" style="animation-delay:1.3s"/>
-
-          <rect class="sketch-path" x="50" y="152" width="110" height="32" rx="999" style="animation-delay:.6s"/>
-          <rect class="fill-block" x="50" y="152" width="110" height="32" rx="999" fill="var(--coral)" style="animation-delay:1.4s"/>
-          <text class="fill-block" x="65" y="173" font-family="Inter" font-size="11" fill="white" font-weight="600" style="animation-delay:1.6s">Xem dự án</text>
-
-          <!-- floating slide card -->
-          <rect class="sketch-path" x="190" y="190" width="120" height="84" rx="8" fill="var(--white)" style="animation-delay:.9s"/>
-          <rect class="fill-block" x="190" y="190" width="120" height="84" rx="8" fill="var(--white)" stroke="var(--line)" style="animation-delay:1.8s"/>
-          <rect class="fill-block" x="202" y="202" width="50" height="6" rx="2" fill="var(--coral)" style="animation-delay:2s"/>
-          <rect class="fill-block" x="202" y="216" width="96" height="5" rx="2" fill="var(--line)" style="animation-delay:2.1s"/>
-          <rect class="fill-block" x="202" y="227" width="80" height="5" rx="2" fill="var(--line)" style="animation-delay:2.2s"/>
-          <rect class="fill-block" x="202" y="238" width="88" height="5" rx="2" fill="var(--line)" style="animation-delay:2.3s"/>
-          <circle class="fill-block" cx="280" cy="252" r="10" fill="var(--coral-tint)" style="animation-delay:2.4s"/>
-
-          <!-- profile circle card -->
-          <rect class="sketch-path" x="30" y="250" width="130" height="100" rx="8" style="animation-delay:1.1s"/>
-          <rect class="fill-block" x="30" y="250" width="130" height="100" rx="8" fill="var(--white)" stroke="var(--line)" style="animation-delay:2.6s"/>
-          <circle class="fill-block" cx="62" cy="282" r="16" fill="var(--coral-tint)" style="animation-delay:2.7s"/>
-          <rect class="fill-block" x="88" y="276" width="56" height="6" rx="2" fill="var(--ink)" style="animation-delay:2.8s"/>
-          <rect class="fill-block" x="88" y="287" width="40" height="5" rx="2" fill="var(--line)" style="animation-delay:2.9s"/>
-          <rect class="fill-block" x="44" y="312" width="100" height="5" rx="2" fill="var(--line)" style="animation-delay:3s"/>
-          <rect class="fill-block" x="44" y="323" width="80" height="5" rx="2" fill="var(--line)" style="animation-delay:3.1s"/>
-        </svg>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- SERVICES -->
-<section class="section" id="services">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Dịch vụ</div>
-        <h2>Đa dạng dịch vụ,<br>một quy trình rõ ràng.</h2>
-      </div>
-      <p>Chọn dịch vụ cần đặt — mỗi đơn đều được theo dõi bằng mã riêng và cập nhật tiến trình minh bạch.</p>
-    </div>
-
-    <div class="services-grid" id="servicesGrid">
-      <div class="service-skeleton"></div>
-      <div class="service-skeleton"></div>
-      <div class="service-skeleton"></div>
-    </div>
-  </div>
-</section>
-
-<!-- AI SLIDE -->
-<section class="section" id="ai-slide" style="padding-top:0;">
-  <div class="ai-section">
-    <div class="ai-grid">
-      <div>
-        <div class="eyebrow">AI tạo slide tự động</div>
-        <h2>Tải nội dung lên,<br>AI lo phần dàn dựng.</h2>
-        <p class="desc">Không cần tự sắp xếp từng slide. Tải lên file nội dung (Word, PDF hoặc text), AI sẽ đọc, phân tích và phân bổ thành một bộ dàn ý slide hoàn chỉnh — sẵn sàng tải về dưới dạng PowerPoint.</p>
-        <div class="ai-steps">
-          <div class="ai-step">
-            <div class="ai-step-num">1</div>
-            <div class="ai-step-text"><b>Tải file nội dung</b> — Word (.docx), PDF hoặc văn bản thuần (.txt).</div>
+        <div class="benefits">
+          <div>
+            <i><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 15c-3-1-4-4-3-7l5 1m4 6 1 5c-3 1-6 0-7-3m-4 0-2 5 5-2M9 15C7 7 17 2 22 2c0 5-5 15-13 13z"/><circle cx="16" cy="8" r="2"/></svg></i>
+            <strong>Chuyên môn cao</strong>
+            <p>Chú trọng chất lượng trong phát triển và xử lý hệ thống.</p>
           </div>
-          <div class="ai-step">
-            <div class="ai-step-num">2</div>
-            <div class="ai-step-text"><b>AI phân tích & phân bổ</b> nội dung thành các slide có cấu trúc rõ ràng.</div>
+          <div>
+            <i><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 6-10 6L2 8zm-9 11 9 5 9-5M3 18l9 5 9-5"/></svg></i>
+            <strong>Giải pháp linh hoạt</strong>
+            <p>Tùy chỉnh theo nhu cầu và quy mô thực tế.</p>
           </div>
-          <div class="ai-step">
-            <div class="ai-step-num">3</div>
-            <div class="ai-step-text"><b>Tải file .pptx</b> về máy, chỉnh sửa thêm trong PowerPoint hoặc Google Slides.</div>
+          <div>
+            <i><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6z"/><path d="m8 12 3 3 5-6"/></svg></i>
+            <strong>Bảo mật & an toàn</strong>
+            <p>Đặt quyền riêng tư và dữ liệu khách hàng lên hàng đầu.</p>
+          </div>
+          <div>
+            <i><svg class="home-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2m0 6c0 3-4 3-7 3"/><rect x="2" y="11" width="5" height="9" rx="2"/><rect x="17" y="11" width="5" height="9" rx="2"/></svg></i>
+            <strong>Hỗ trợ tận tâm</strong>
+            <p>Tư vấn, xử lý và đồng hành trong suốt quá trình.</p>
           </div>
         </div>
-      </div>
-
-      <div class="ai-panel">
-        <div class="dropzone" id="dropzone">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4M12 4l-4 4M12 4l4 4"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
-          <p>Kéo thả file vào đây, hoặc <span class="dz-link" onclick="document.getElementById('fileInput').click()">chọn file</span></p>
-          <p style="margin-top:6px; opacity:.7; font-size:12px;">Hỗ trợ .docx, .pdf, .txt — tối đa 10MB</p>
-          <input type="file" id="fileInput" accept=".docx,.pdf,.txt">
-          <div class="filename" id="fileName"></div>
+      </section>
+      <section class="wrap section compact">
+        <div class="section-head">
+          <span class="eyebrow">Quy trình làm việc</span>
+          <h2>Triển khai dự án chuyên nghiệp</h2>
         </div>
-
-        <div class="ai-panel-actions">
-          <button class="btn btn-primary btn-sm" id="generateBtn" onclick="handleGenerateSlide()" disabled style="flex:1;">
-            ✦ Tạo slide bằng AI
-          </button>
-        </div>
-
-        <div class="ai-progress" id="aiProgress">
-          <div class="ai-progress-bar"><div class="ai-progress-fill" id="aiProgressFill"></div></div>
-          <div class="ai-progress-label" id="aiProgressLabel">Đang đọc file...</div>
-        </div>
-
-        <div class="ai-result" id="aiResult">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="color:var(--white); font-size:14px;" id="deckTitleLabel">Dàn ý slide</strong>
-            <span class="tag" id="slideCountTag" style="border-color:rgba(255,255,255,0.2); color:#C9C2B4;">0 slide</span>
+        <div class="steps">
+          <div>
+            <b>1</b>
+            <span><strong>Tư vấn & phân tích</strong><small>Tiếp nhận yêu cầu, đề xuất giải pháp.</small></span>
           </div>
-          <div class="outline-list" id="outlineList"></div>
-          <button class="btn btn-primary btn-sm" style="width:100%; margin-top:16px;" onclick="downloadPptx()">↓ Tải file .pptx</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section class="section" id="process">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Quy trình</div>
-        <h2>Từ lúc đặt đơn<br>đến khi nhận file.</h2>
-      </div>
-      <p>Mỗi đơn đi qua 4 mốc rõ ràng, cập nhật trạng thái theo thời gian thực trên trang tra cứu.</p>
-    </div>
-    <div class="process-list">
-      <div class="process-item">
-        <div class="pnum">Bước 1</div>
-        <h4>Đặt đơn</h4>
-        <p>Điền thông tin yêu cầu, nhận mã đơn và quét QR thanh toán đặt cọc.</p>
-      </div>
-      <div class="process-item">
-        <div class="pnum">Bước 2</div>
-        <h4>Xác nhận</h4>
-        <p>Đội ngũ kiểm tra yêu cầu, liên hệ làm rõ chi tiết nếu cần trong vòng 24h.</p>
-      </div>
-      <div class="process-item">
-        <div class="pnum">Bước 3</div>
-        <h4>Thực hiện</h4>
-        <p>Tiến hành thiết kế, cập nhật trạng thái "Đang thực hiện" trên hệ thống tra cứu.</p>
-      </div>
-      <div class="process-item">
-        <div class="pnum">Bước 4</div>
-        <h4>Bàn giao</h4>
-        <p>Gửi file hoàn chỉnh, đơn chuyển trạng thái "Hoàn thành".</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SHOWCASE CTA -->
-<section style="padding: 0 0 96px;">
-  <div class="container">
-    <div style="
-      background: var(--ink);
-      border-radius: var(--radius-lg);
-      padding: 52px 56px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      flex-wrap: wrap;
-      position: relative;
-      overflow: hidden;
-    ">
-      <!-- bg glow -->
-      <div style="
-        position:absolute; width:360px; height:360px;
-        background: radial-gradient(circle, rgba(255,75,46,0.22), transparent 70%);
-        top:-120px; right:-80px; pointer-events:none;
-      "></div>
-
-      <div style="position:relative; z-index:1; max-width:560px;">
-        <div class="eyebrow" style="color:var(--coral);">Portfolio</div>
-        <h2 style="font-size:clamp(24px,3vw,36px); color:var(--white); margin-top:12px; line-height:1.15;">
-          Xem những gì chúng tôi<br>đã tạo ra trước đây.
-        </h2>
-        <p style="margin-top:14px; font-size:15px; color:#C9C2B4; line-height:1.65;">
-          Bộ sưu tập website, công cụ, slide và hồ sơ năng lực — được thiết kế riêng cho từng khách hàng.
-        </p>
-      </div>
-
-      <div style="position:relative; z-index:1; flex-shrink:0;">
-        <a href="/showcase/" class="btn btn-primary" style="font-size:15px; padding:16px 32px;">
-          Xem Showcase →
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- LOOKUP -->
-<section class="section" id="lookup">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Tra cứu</div>
-        <h2>Theo dõi đơn hàng<br>của bạn.</h2>
-      </div>
-      <p>Nhập mã đơn được cấp khi đặt hàng (ví dụ: DH-260620-1234) để xem trạng thái mới nhất.</p>
-    </div>
-
-    <div class="lookup-box">
-      <div class="lookup-form">
-        <label style="font-size:12.5px; font-weight:600; color:var(--ink-soft);">Mã đơn hàng</label>
-        <div class="input-row">
-          <input type="text" class="field mono" id="lookupCode" placeholder="DH-260620-1234">
-          <button class="btn btn-primary" onclick="handleLookup()" id="lookupBtn">Tra cứu</button>
-        </div>
-        <div class="lookup-error" id="lookupError">Không tìm thấy đơn hàng với mã này. Vui lòng kiểm tra lại.</div>
-        <p style="font-size:12.5px; color:var(--ink-soft); margin-top:6px;">Mã đơn được gửi ngay sau khi bạn đặt đơn thành công, kèm theo trên màn hình thanh toán.</p>
-      </div>
-
-      <div>
-        <div class="lookup-empty" id="lookupEmpty">Kết quả tra cứu sẽ hiển thị ở đây.</div>
-        <div class="order-result" id="orderResult">
-          <div class="order-result-card">
-            <div class="or-code" id="orCode">DH-260620-1234</div>
-            <h3 style="margin-top:8px; font-size:18px;" id="orService">Thiết kế Website</h3>
-            <div class="or-status status-pending" id="orStatusBadge">Chờ xác nhận</div>
-
-            <div class="order-track" id="orderTrack"></div>
+          <div>
+            <b>2</b>
+            <span><strong>Thiết kế & phát triển</strong><small>Xây dựng, triển khai và kiểm thử.</small></span>
+          </div>
+          <div>
+            <b>3</b>
+            <span><strong>Bàn giao & hướng dẫn</strong><small>Bàn giao và hướng dẫn sử dụng.</small></span>
+          </div>
+          <div>
+            <b>4</b>
+            <span><strong>Hỗ trợ & bảo trì</strong><small>Đồng hành, nâng cấp và xử lý sự cố.</small></span>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+      <section class="wrap cta" id="contact">
+        <h2>Bạn đang cần một giải pháp công nghệ<br>hoặc hỗ trợ tài khoản mạng xã hội?</h2>
+        <p>Gửi nhu cầu ngay để Phatdatagency tư vấn giải pháp phù hợp.</p>
+        <button class="btn gold" data-open-start>Liên hệ tư vấn →</button>
+      </section>
+    </main>
+    <footer class="site-footer" aria-label="Thông tin Phatdatagency">
+  <div class="site-footer-inner">
+    <div class="site-footer-intro"><a class="site-footer-brand" href="/">Phatdatagency<span>.</span></a><p>Giải pháp công nghệ và hỗ trợ tài khoản Facebook.</p><a href="/#contact">Liên hệ tư vấn →</a></div>
+    <div><h2>Dịch vụ</h2><a href="/dat-dich-vu/#thiet-ke-website">Thiết kế website</a><a href="/dat-dich-vu/#phan-mem-ung-dung">Phần mềm &amp; ứng dụng</a><a href="/dat-dich-vu/#mang-xa-hoi">Dịch vụ Facebook</a><a href="/builder/">Website Builder</a></div>
+    <div><h2>Khám phá</h2><a href="/showcase/">Showcase</a><a href="/dat-dich-vu/#bang-gia">Dịch vụ &amp; giá</a><a href="/account/">Tài khoản</a><a href="/tra-cuu-don/">Tra cứu đơn</a></div>
+    <div><h2>Chính sách</h2><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="/chinh-sach-dat-coc/">Chính sách đặt cọc</a><a href="/dieu-khoan-dich-vu/">Điều khoản dịch vụ</a></div>
   </div>
-</section>
-
-<footer class="footer">
-  <div class="container footer-grid">
-    <div class="footer-col">
-      <div class="footer-logo">Phatdatagency<span class="dot">.</span></div>
-      <p class="footer-tagline">Studio thiết kế Website, Tool, Slide, Profile — đặt cọc linh hoạt, thanh toán an toàn qua PayOS/VietQR.</p>
-      <div class="footer-contact" id="footerContact"></div>
-    </div>
-    <div class="footer-col">
-      <h4>Dịch vụ</h4>
-      <a href="#services">Dịch vụ</a>
-      <a href="/showcase/">Showcase</a>
-      <a href="#lookup">Tra cứu đơn hàng</a>
-      <a href="/account/">Tài khoản của tôi</a>
-    </div>
-    <div class="footer-col">
-      <h4>Chính sách</h4>
-      <a href="/dieu-khoan-dich-vu/">Điều khoản dịch vụ</a>
-      <a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a>
-      <a href="/chinh-sach-dat-coc/">Chính sách đặt cọc</a>
-    </div>
-  </div>
-
-  <div class="container footer-bottom">
-    <p>© 2026 Phatdatagency.</p>
-    <div class="footer-badges">
-      <a href="https://www.dmca.com/compliance/phatdatagency.id.vn" title="DMCA Compliance information for phatdatagency.id.vn"><img src="https://www.dmca.com/img/dmca-compliant-grayscale.png" alt="DMCA compliant image" height="20"/></a>
-      <a href="//www.dmca.com/Protection/Status.aspx?ID=add8c5bf-f097-4395-a395-030ffe881508" title="DMCA.com Protection Status" class="dmca-badge"><img src="https://images.dmca.com/Badges/dmca-badge-w200-5x1-11.png?ID=add8c5bf-f097-4395-a395-030ffe881508" alt="DMCA.com Protection Status" height="20"/></a>
-      <script src="https://images.dmca.com/Badges/DMCABadgeHelper.min.js"></script>
+  <div class="site-footer-bottom">
+    <span>© 2026 Phatdatagency</span>
+    <div class="site-footer-badges" aria-label="Bảo vệ nội dung và kiểm tra CSS">
+      <a href="https://www.dmca.com/compliance/phatdatagency.id.vn"><img src="https://www.dmca.com/img/dmca-compliant-grayscale.png" alt="DMCA Compliant" height="25" loading="lazy"></a>
+      <a href="https://www.dmca.com/Protection/Status.aspx?ID=add8c5bf-f097-4395-a395-030ffe881508"><img src="https://images.dmca.com/Badges/dmca-badge-w200-5x1-11.png?ID=add8c5bf-f097-4395-a395-030ffe881508" alt="DMCA Protected" height="25" loading="lazy"></a>
+      <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fphatdatagency.id.vn%2F"><img src="https://jigsaw.w3.org/css-validator/images/vcss-blue" alt="Kiểm tra CSS bằng W3C" width="70" height="25" loading="lazy"></a>
     </div>
   </div>
 </footer>
-
-<!-- NÚT LIÊN HỆ NỔI GÓC PHẢI (nội dung đọc từ Supabase, bảng site_config, key = contact_info) -->
-<button class="contact-fab" id="contactFab" style="display:none;" onclick="toggleContactCard()" aria-label="Liên hệ">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-  <span class="chat-fab-badge" id="chatFabBadge" style="display:none;">1</span>
-</button>
-<div class="contact-card" id="contactCard">
-  <button class="cc-close" onclick="toggleContactCard()">&times;</button>
-  <h4>Liên hệ với chúng tôi</h4>
-  <div id="contactCardBody"></div>
-</div>
-
-<div class="chat-panel" id="chatPanel">
-  <!-- HEADER -->
-  <div class="chat-panel-head">
-    <div>
-      <h4>Chat hỗ trợ</h4>
-      <div class="chp-sub" id="chatPanelSub">Phatdatagency</div>
-    </div>
-    <button onclick="toggleChatPanel()">&times;</button>
-  </div>
-
-  <!-- MÀN HÌNH 1: MỞ CASE MỚI -->
-  <div class="chat-start" id="chatStartView">
-    <div class="warn-box">
-      ⚠️ <strong>Lưu ý trước khi bắt đầu:</strong> mỗi cuộc trò chuyện sẽ tạo 1 "case" hỗ trợ.
-      Case sẽ <strong>tự động đóng sau 3 ngày</strong> — sau thời điểm đó bạn sẽ không xem lại được nội dung chat này.
-      Toàn bộ dữ liệu sẽ được <strong>xoá vĩnh viễn sau 14 ngày</strong> kể từ lúc mở case.
-    </div>
-    <label>Họ tên của bạn</label>
-    <input type="text" id="chatStartName" placeholder="Nguyễn Văn A">
-    <label>Số điện thoại hoặc email (để tiện liên hệ lại)</label>
-    <input type="text" id="chatStartContact" placeholder="09xxxxxxxx hoặc email">
-    <div class="err" id="chatStartErr"></div>
-    <button class="btn btn-primary" style="width:100%;" onclick="handleStartChatCase()">Tôi hiểu, bắt đầu chat</button>
-  </div>
-
-  <!-- MÀN HÌNH 2: ĐANG CHAT -->
-  <div class="chat-body" id="chatBody" style="display:none;"></div>
-  <div class="chat-input-row" id="chatInputRow" style="display:none;">
-    <input type="text" id="chatInputMsg" placeholder="Nhập tin nhắn..." maxlength="1000">
-    <button onclick="sendChatMessage()" aria-label="Gửi">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-    </button>
-  </div>
-
-  <!-- MÀN HÌNH 3: CASE ĐÃ ĐÓNG -->
-  <div class="chat-closed-note" id="chatClosedView" style="display:none;">
-    Case chat này đã đóng (quá 3 ngày).<br>
-    <button class="btn btn-primary btn-sm" style="margin-top:14px;" onclick="resetChatToStart()">Mở case mới</button>
-  </div>
-</div>
-
-</div> <!-- /#main-page -->
-
-<!-- ======================= ORDER MODAL ======================= -->
-<div class="modal-overlay" id="orderModalOverlay">
-  <div class="modal">
-
-    <!-- FORM VIEW -->
-    <div id="formView">
-      <div class="modal-head">
-        <h3>Đặt đơn thiết kế</h3>
-        <button class="modal-close" onclick="closeOrderModal()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="form-group full" style="margin-bottom:18px;">
-          <label>Loại dịch vụ <span class="req">*</span></label>
-          <div class="service-pills" id="servicePills">
-            <span style="font-size:13px; color:var(--ink-soft);">Đang tải danh sách dịch vụ...</span>
-          </div>
+    <div class="modal-backdrop" id="startModal" hidden>
+      <div class="start-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="close" id="closeStart" aria-label="Đóng">×</button>
+        <div class="modal-heading">
+          <span class="eyebrow">⚡ Bắt đầu ngay với Phatdatagency</span>
+          <h2 id="modalTitle">Bạn muốn bắt đầu theo cách nào?</h2>
+          <p>Chọn hình thức phù hợp để chúng tôi hỗ trợ nhanh và chính xác nhất.</p>
         </div>
-
-        <div class="form-group full" id="amountSection" style="margin-bottom:18px; display:none;">
-          <label>Số tiền thanh toán <span class="req">*</span></label>
-          <div class="service-pills" id="amountModePills">
-            <button type="button" class="service-pill" data-mode="deposit">💰 Đặt cọc</button>
-            <button type="button" class="service-pill" data-mode="full">✅ Thanh toán toàn bộ</button>
-          </div>
-          <div id="amountFullNote" style="font-size:12.5px; color:var(--ink-soft); margin-top:8px; display:none;"></div>
-          <div id="amountDepositWrap" style="margin-top:10px; display:none;">
-            <input type="number" class="field" id="f_deposit_amount" placeholder="Nhập số tiền đặt cọc (VNĐ)">
-            <p class="payment-hint" id="depositHint"></p>
-          </div>
-        </div>
-
-        <div class="form-group full" id="amountContactNote" style="margin-bottom:18px; display:none;">
-          <div style="font-size:12.5px; color:var(--ink-soft); background:var(--paper-deep); padding:12px 14px; border-radius:10px;">
-            📞 Dịch vụ này chưa có giá cụ thể — đội ngũ sẽ liên hệ tư vấn và báo giá trước khi bạn xác nhận đặt cọc.
-          </div>
-        </div>
-
-        <div class="form-group full" style="margin-bottom:18px;">
-          <label for="f_coupon">Mã giảm giá <span style="font-weight:400; color:var(--ink-soft); font-size:12px;">(không bắt buộc)</span></label>
-          <div style="display:flex; gap:8px; align-items:stretch;">
-            <input type="text" class="field" id="f_coupon" maxlength="32" placeholder="Nhập mã ưu đãi" autocomplete="off" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9_-]/g,''); clearMainCouponIfChanged();">
-            <button type="button" class="btn btn-ghost btn-sm" id="applyCouponBtn" onclick="applyMainCoupon()" style="flex:none;">Áp dụng</button>
-          </div>
-          <div id="couponFeedback" style="display:none; margin-top:8px; padding:10px 12px; border-radius:10px; font-size:12.5px;"></div>
-        </div>
-
-        <div class="form-group full" style="margin-bottom:18px;">
-          <label>Phương thức thanh toán <span class="req">*</span></label>
-          <div class="service-pills" id="paymentPills">
-            <button type="button" class="service-pill" data-payment="PayOS">⚡ PayOS (link tức thì)</button>
-            <button type="button" class="service-pill" data-payment="VietQR">📱 VietQR (quét mã)</button>
-            <button type="button" class="service-pill" data-payment="Thanh toán sau">🤝 Thanh toán sau</button>
-          </div>
-          <p class="payment-hint" id="paymentHint"></p>
-        </div>
-
-        <div class="form-grid">
-          <!-- Honeypot chống bot: người dùng thật không thấy field này, bot tự động sẽ điền vào -->
-          <div style="position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;" aria-hidden="true">
-            <label for="f_website">Website</label>
-            <input type="text" id="f_website" name="website" tabindex="-1" autocomplete="off">
-          </div>
-          <div class="form-group">
-            <label>Họ và tên <span class="req">*</span></label>
-            <input type="text" class="field" id="f_name" placeholder="Nguyễn Văn A">
-          </div>
-          <div class="form-group">
-            <label>Số điện thoại <span class="req">*</span></label>
-            <input type="text" class="field" id="f_phone" placeholder="09xx xxx xxx">
-          </div>
-          <div class="form-group">
-            <label>Email <span style="font-weight:400; color:var(--ink-soft); font-size:12px;">(không bắt buộc)</span></label>
-            <input type="email" class="field" id="f_email" placeholder="ban@email.com">
-          </div>
-          <div class="form-group">
-            <label>Ngân sách dự kiến</label>
-            <input type="text" class="field" id="f_budget" placeholder="VD: 2.000.000đ">
-          </div>
-          <div class="form-group full">
-            <label>Deadline mong muốn</label>
-            <input type="date" class="field" id="f_deadline">
-          </div>
-          <div class="form-group full">
-            <label>Mô tả yêu cầu <span class="req">*</span></label>
-            <textarea class="field" id="f_desc" placeholder="Mô tả ngắn gọn về dự án, phong cách mong muốn, tài liệu tham khảo..."></textarea>
-          </div>
-        </div>
-
-        <div class="modal-error" id="formError">Vui lòng điền đầy đủ các trường bắt buộc.</div>
-
-        <div class="modal-submit-row">
-          <p style="font-size:12px; color:var(--ink-soft);">Sau khi đặt, bạn sẽ nhận được mã đơn hàng.</p>
-          <button class="btn btn-primary" id="submitOrderBtn" onclick="handleSubmitOrder()">Xác nhận đặt đơn</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- PAYMENT / SUCCESS VIEW -->
-    <div class="pay-view" id="payView">
-      <div class="modal-head">
-        <h3>Đặt đơn thành công 🎉</h3>
-        <button class="modal-close" onclick="closeOrderModal()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 6 6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="pay-code-box">
-          <div class="pc-label">Mã đơn hàng của bạn</div>
-          <div class="pc-code" id="payOrderCode">DH-260620-1234</div>
-          <div class="pc-copy"><a href="javascript:void(0)" onclick="copyOrderCode()" style="text-decoration:underline; color:var(--coral-deep);">Sao chép mã</a></div>
-          <div id="payAmountBox" style="margin-top:14px; font-size:13.5px; color:var(--ink-soft); display:none;">
-            Số tiền cần thanh toán: <b id="payAmountVal" style="color:var(--ink); font-family:var(--font-mono);"></b>
-          </div>
-        </div>
-
-        <!-- Hiện khi chọn "Thanh toán trước" -->
-        <div id="payQrSection" style="display:none;">
-          <div class="pay-qr-wrap">
-            <img id="payQrImg" src="" alt="QR thanh toán VietQR">
-            <div class="pay-info">
-              <div class="pi-row"><span>Ngân hàng</span><span id="payBankName">—</span></div>
-              <div class="pi-row"><span>Số tài khoản</span><span id="payAccNum">—</span></div>
-              <div class="pi-row"><span>Chủ tài khoản</span><span id="payAccName">—</span></div>
-              <div class="pi-row"><span>Nội dung CK</span><span id="payTransferNote">—</span></div>
+        <div class="modal-grid">
+          <section class="modal-panel standard">
+            <h3>▱ Tôi cần dịch vụ</h3>
+            <p>Chọn dịch vụ để xem chi tiết, tư vấn hoặc đặt đơn.</p>
+            <div class="service-options" id="standardOptions">
+              <a data-home-service="software" href="/dat-dich-vu/#phan-mem-ung-dung">⌘ <span>Phát triển phần mềm<small>Hệ thống quản lý, giải pháp theo yêu cầu</small></span>→</a>
+              <a data-home-service="website" href="/dat-dich-vu/#thiet-ke-website">▣ <span>Thiết kế Website<small>Website doanh nghiệp, bán hàng, landing page</small></span>→</a>
+              <a data-home-service="app" href="/dat-dich-vu/#phan-mem-ung-dung">▯ <span>Phát triển ứng dụng<small>Web App, Android & iOS</small></span>→</a>
+              <a data-home-service="facebook" href="/dat-dich-vu/#mang-xa-hoi">♧ <span>Dịch vụ mạng xã hội<small>Hỗ trợ tài khoản và dịch vụ nền tảng</small></span>→</a>
+              <a data-home-service="builder" href="/builder/">▱ <span>Website Builder<small>Tạo website trực tuyến</small></span>→</a>
+              <a data-home-service="other" href="/dat-dich-vu/#services">••• <span>Dịch vụ khác<small>Marketing, SMM, tư vấn và các dịch vụ khác</small></span>→</a>
             </div>
+          </section>
+          <section class="modal-panel urgent" id="homeUrgentPanel">
+            <h3>🔥 Tôi cần gấp (Hỏa tốc)</h3>
+            <p>Ưu tiên tiếp nhận yêu cầu, không cần đăng nhập.</p>
+            <div class="urgent-choices" role="radiogroup" aria-label="Dịch vụ hỏa tốc">
+              <label><input type="radio" name="urgentType" form="urgentForm" value="Dịch vụ mạng xã hội" checked><span>♧<b>Dịch vụ mạng xã hội</b></span></label>
+              <label><input type="radio" name="urgentType" form="urgentForm" value="Website Builder"><span>▱<b>Website Builder</b></span></label>
+              <label><input type="radio" name="urgentType" form="urgentForm" value="Dịch vụ khác"><span>•••<b>Dịch vụ khác</b></span></label>
+            </div>
+            <p class="notice">Hỏa tốc chỉ áp dụng cho DVMXH, Website Builder và dịch vụ khác. Thời gian phản hồi phụ thuộc tình trạng tiếp nhận.</p>
+            <form id="urgentForm">
+              <div class="two-fields">
+                <label>Họ và tên *<input name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Nhập họ và tên"></label>
+                <label>Số điện thoại *<input name="phone" type="tel" autocomplete="tel" required minlength="9" maxlength="16" inputmode="tel" placeholder="Nhập số điện thoại"></label>
+              </div>
+              <label><span id="homeRequestLabel">Nội dung yêu cầu khẩn cấp *</span><textarea name="description" required minlength="10" maxlength="1000" rows="4" placeholder="Mô tả vấn đề bạn cần hỗ trợ..."></textarea></label>
+              <button type="submit" class="btn gold full">⚡ Gửi yêu cầu hỏa tốc ngay →</button>
+              <p class="form-note">Yêu cầu được gửi trực tiếp đến hệ thống tiếp nhận, không cần đăng nhập.</p>
+              <p id="urgentStatus" class="form-note" aria-live="polite"></p>
+              <label class="urgent-honeypot" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+            </form>
+          </section>
+          <section class="modal-panel home-order-panel" id="homeOrderPanel" hidden>
+            <button type="button" class="btn outline" id="homeBackToUrgent">Chuyển sang Hỏa tốc</button>
+            <p id="homeOrderNotice" role="status"></p>
+            <div class="urgent" id="homeConsultation" hidden>
+              <h3 id="homeConsultationTitle"></h3>
+            </div>
+            <label id="homeOrderServiceChoice" hidden>Gói dịch vụ <select id="homeOrderServices"></select></label>
+    <section class="checkout-section" id="dat-don" hidden aria-labelledby="checkoutTitle">
+      <h2 id="checkoutTitle">Đặt dịch vụ</h2>
+      <form id="serviceCheckout" class="checkout-form">
+        <p id="checkoutService" class="checkout-service"></p>
+        <fieldset id="checkoutFields">
+          <legend>Thông tin đặt dịch vụ</legend>
+          <p id="checkoutAccountNotice" role="status">Đang kiểm tra tài khoản…</p>
+          <div class="checkout-grid" id="checkoutGuestFields" hidden>
+            <label>Họ và tên<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+            <label><span id="checkoutPhoneLabel">Số điện thoại</span><input name="phone" type="tel" autocomplete="tel" maxlength="22" required></label>
+            <label>Email (không bắt buộc)<input name="email" type="email" autocomplete="email" maxlength="254"></label>
           </div>
-          <div class="pay-note">Quét mã QR bằng app ngân hàng để thanh toán đặt cọc. Lưu lại mã đơn để tra cứu tiến trình bất cứ lúc nào tại mục "Tra cứu đơn hàng".</div>
+          <div class="checkout-grid">
+            <label class="checkout-wide">Nội dung yêu cầu<textarea name="description" minlength="10" maxlength="2000" rows="4" required></textarea></label>
+          </div>
+          <div class="checkout-grid">
+            <label>Hình thức thanh toán
+              <select name="mode"><option value="deposit">Đặt cọc</option><option value="full">Thanh toán toàn bộ</option><option value="later">Thanh toán sau</option></select>
+            </label>
+            <label id="checkoutMethodLabel">Phương thức
+              <select name="method"><option value="payos">PayOS</option><option value="vietqr">VietQR</option></select>
+            </label>
+            <label id="checkoutDepositLabel">Số tiền đặt cọc (₫)<input name="deposit" type="number" step="1"></label>
+          </div>
+          <p id="checkoutPricingNote"></p>
+        </fieldset>
+        <div class="checkout-actions">
+          <strong id="checkoutAmount"></strong>
+          <button class="btn gold" id="checkoutSubmit" type="submit">Tạo đơn và thanh toán →</button>
         </div>
-
-        <!-- Hiện khi chọn "Thanh toán sau" -->
-        <div id="payLaterSection" style="display:none;">
-          <div class="pay-note">Bạn đã chọn <b>thanh toán sau</b>. Đội ngũ sẽ liên hệ trao đổi chi tiết thanh toán khi xác nhận đơn. Lưu lại mã đơn để tra cứu tiến trình bất cứ lúc nào tại mục "Tra cứu đơn hàng".</div>
-          <button type="button" class="btn btn-ghost btn-sm" style="margin-top:14px;" onclick="switchToPayNow()">↻ Đổi phương thức thanh toán</button>
+      </form>
+      <p id="checkoutStatus" role="status" aria-live="polite"></p>
+      <section class="checkout-receipt" id="checkoutReceipt" hidden aria-labelledby="checkoutReceiptTitle">
+        <h3 id="checkoutReceiptTitle">Thông tin thanh toán</h3>
+        <p id="checkoutReceiptCode"></p>
+        <p id="checkoutReceiptAmount"></p>
+        <div id="checkoutPaymentDetails"></div>
+        <div class="checkout-actions">
+          <button class="btn outline" id="checkoutCheckPayment" type="button" hidden>Kiểm tra thanh toán</button>
+          <button class="btn gold" id="checkoutPrintReceipt" type="button" hidden>Xuất PDF</button>
+          <a class="btn outline" id="checkoutReceiptContact" href="/dat-dich-vu/#tu-van" hidden>Liên hệ →</a>
+          <button class="btn outline" id="checkoutRetry" type="button" hidden>Thử lại PayOS</button>
+          <a class="btn outline" id="checkoutLookupLink" href="/tra-cuu-don/">Tra cứu đơn</a>
+          <button class="btn outline" id="checkoutReset" type="button">Đặt đơn khác</button>
         </div>
-
-        <!-- Hiện khi chọn PayOS -->
-        <div id="payosSection" style="display:none;"></div>
-
-        <div class="modal-submit-row" style="justify-content:flex-end;">
-          <button class="btn btn-primary" onclick="closeOrderModal()">Hoàn tất</button>
+      </section>
+    </section>
+          </section>
         </div>
       </div>
     </div>
-
-  </div>
-</div>
-
-<!-- TOAST -->
-<div class="toast" id="toast">
-  <span class="t-dot"></span>
-  <span id="toastMsg">Đã sao chép</span>
-</div>
-
-<!-- ANNOUNCE POPUP (nội dung đọc từ Supabase, bảng site_config, key = announce_popup) -->
-<div class="announce-overlay" id="announceOverlay">
-  <div class="announce-box" id="announceBox">
-    <button class="announce-close" onclick="closeAnnouncePopup()" aria-label="Đóng">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-    <div id="announceContent"></div>
-  </div>
-</div>
-
-<script src="script.js"></script>
-
-</body>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+    <script defer src="/main.js"></script>
+    <script defer src="/dat-dich-vu/receipt.js"></script>
+    <script defer src="/dat-dich-vu/checkout.js?v=staff-optional-note"></script>
+    <script defer src="/assets/js/home-order.js"></script>
+    <script defer src="/assets/js/home-chat.js?v=support-menu"></script>
+  </body>
 </html>

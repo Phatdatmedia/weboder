@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html data-xmas-page="account" class="pda-noel" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,14 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest-account.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="theme-color" content="#211C16">
+<meta name="theme-color" content="#123d32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/assets/christmas/welcome.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="/assets/christmas/theme.css?v=20261209">
 </head>
 <body>
 <!-- ===================== MAINTENANCE MODE OVERLAY ===================== -->
@@ -297,6 +299,8 @@
         Nhật ký hoạt động
       </a>
 
+      <a href="#securityCard" class="dash-nav-item" onclick="switchDashTab('profile')">Bảo mật <span class="nav-arrow" aria-hidden="true">›</span></a>
+
       <div class="dash-nav-section">Dịch vụ</div>
       <a href="https://smm.phatdatagency.id.vn/" class="dash-nav-item"><span class="nav-service-icon">f</span> Facebook <span class="nav-arrow">›</span></a>
       <a href="https://smm.phatdatagency.id.vn/" class="dash-nav-item"><span class="nav-service-icon">◎</span> Instagram <span class="nav-arrow">›</span></a>
@@ -383,7 +387,7 @@
           <div class="support-grid">
             <a class="support-tile" href="https://facebook.com/phatdatagency" target="_blank" rel="noopener">📘 Fanpage hỗ trợ</a>
             <a class="support-tile" href="https://zalo.me/" target="_blank" rel="noopener">💬 Zalo hỗ trợ</a>
-            <a class="support-tile" href="/#lookup">🔎 Tra cứu đơn</a>
+            <a class="support-tile" href="/tra-cuu-don/">🔎 Tra cứu đơn</a>
             <a class="support-tile" href="javascript:void(0)" onclick="switchDashTab('wallet')">💰 Nạp tiền</a>
           </div>
         </div>
@@ -605,7 +609,11 @@
             </div>
           </section>
 
-          <section class="account-form-card security-card" id="securityCard">
+          <section class="account-form-card security-card" id="securityCard" aria-label="Bảo mật tài khoản">
+            <div class="account-mfa-settings">
+              <div><h3>Xác thực hai lớp (2FA)</h3><p id="accountMfaStatus" role="status">Đang kiểm tra trạng thái 2FA…</p></div>
+              <button type="button" id="accountMfaEnroll" class="btn btn-primary btn-sm" disabled>Bật 2FA</button>
+            </div>
             <div class="account-card-title">
               <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span>
               <div><h3>Đổi mật khẩu</h3><p>Bảo vệ tài khoản bằng mật khẩu mạnh và không dùng lại ở dịch vụ khác.</p></div>
@@ -678,6 +686,25 @@
 <!-- TOAST -->
 <div class="toast" id="toast"><span class="t-dot"></span><span id="toastMsg"></span></div>
 
+<dialog class="account-mfa-dialog" id="accountMfaDialog" aria-labelledby="accountMfaTitle">
+  <h2 id="accountMfaTitle">Xác thực hai lớp</h2>
+  <div data-mfa-setup hidden>
+    <p>Quét mã QR bằng ứng dụng xác thực hoặc nhập khóa thiết lập vào ứng dụng.</p>
+    <img width="170" height="170" alt="Mã QR thiết lập ứng dụng xác thực">
+    <code></code>
+  </div>
+  <form>
+    <label>Ứng dụng xác thực <select name="factor" class="field"></select></label>
+    <label for="accountMfaCode">Mã xác thực gồm 6 chữ số</label>
+    <input class="field" id="accountMfaCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <p role="alert"></p>
+    <div class="account-mfa-actions">
+      <button class="btn btn-sm" type="button">Hủy</button>
+      <button class="btn btn-primary btn-sm" type="submit">Xác nhận</button>
+    </div>
+  </form>
+</dialog>
+<script src="/assets/js/christmas-welcome.js?v=3"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@ const sb = supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
 let currentAdmin = null; // { id, email }
 
 function showLoginScreen(){
+  urgentAdmin.clear();
   document.getElementById('loginScreen').style.display = 'flex';
   document.getElementById('dashShell').style.display = 'none';
   document.getElementById('adminPassword').value = '';
@@ -958,7 +959,7 @@ document.getElementById('dashSearchInput').addEventListener('input', (e)=>{
 /* =====================================================================
    TAB SWITCHING
 ===================================================================== */
-const ALL_TABS = ['overview','services','projects','users','appeals','announce','payment','contact','traffic','notifs','marketing','coupons','security','pages','livechat','social','app','system','maintenance','boost','adsorders','partners','invoices','contracts'];
+const ALL_TABS = ['overview','services','projects','users','appeals','announce','payment','contact','traffic','notifs','marketing','coupons','security','pages','livechat','social','app','system','maintenance','boost','adsorders','urgent','partners','invoices','contracts'];
 
 function switchTab(tab){
   ALL_TABS.forEach(t => {
@@ -973,6 +974,7 @@ function switchTab(tab){
   if(tab === 'projects' && allProjects.length === 0) loadProjectsTable();
   if(tab === 'users'    && allUsers.length    === 0) loadUsersTable();
   if(tab === 'appeals') loadAppealsTable();
+  if(tab === 'urgent') void urgentAdmin.load();
   if(tab === 'announce') loadAnnounceConfig();
   if(tab === 'payment')  loadPaymentConfig();
   if(tab === 'contact')  loadContactConfig();

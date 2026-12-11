@@ -1,0 +1,10 @@
+.lookup-page #lookup { max-width:850px; }
+.lookup-page #lookup h1 { font-size:clamp(28px,4vw,42px); line-height:1.2; margin-bottom:12px; }
+.lookup-page .service-lookup { max-width:none; padding:clamp(16px,4vw,32px); border:1px solid #d7e2d8; border-radius:16px; background:#fffefa; }
+.lookup-page #serviceLookupStatus:not(:empty) { margin-top:16px; }
+.lookup-page .lookup-more > p { margin:8px 0 20px; }
+.lookup-suggestions { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+.lookup-suggestions a { display:grid; gap:6px; padding:20px; border:1px solid #d7e2d8; border-radius:12px; background:#fffefa; color:#193b31; text-decoration:none; }
+.lookup-suggestions a:hover { border-color:#668573; background:#eef3ed; }
+.lookup-suggestions span { color:#54685d; font-size:14px; }
+@media(max-width:700px) { .lookup-suggestions { grid-template-columns:1fr; } }

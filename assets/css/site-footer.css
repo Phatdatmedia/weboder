@@ -1,0 +1,21 @@
+/* Shared public footer. Static HTML ensures it remains present after navigation. */
+body .site-footer { background:#10362b; color:#f7f8f3; padding:60px max(24px,calc((100% - 1280px)/2)) 24px; margin:0; text-align:left; font:400 14px/1.7 Inter,Arial,sans-serif; }
+.site-footer .site-footer-inner { display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:48px; max-width:1280px; margin:0 auto; padding:0; }
+.site-footer .site-footer-brand { display:block; font-size:22px; font-weight:750; letter-spacing:-.03em; color:#fff; margin:0 0 15px; }
+.site-footer .site-footer-brand span { color:#d9bd80; }
+.site-footer .site-footer-intro p { max-width:260px; color:#c8d9cc; font-size:14px; line-height:1.7; margin:0 0 16px; }
+.site-footer .site-footer-inner h2 { font:600 14px/1.5 Inter,Arial,sans-serif; color:#fff; margin:0 0 18px; letter-spacing:0; }
+.site-footer .site-footer-inner a { display:block; width:fit-content; color:#d3e1d5; margin-bottom:10px; text-decoration:none; font-size:14px; }
+.site-footer .site-footer-inner .site-footer-brand { font-size:22px; color:#fff; }
+.site-footer a:hover { color:#fff; text-decoration:underline; text-underline-offset:4px; }
+.site-footer a:focus-visible { outline:2px solid #dfc58e; outline-offset:4px; }
+.site-footer .site-footer-bottom { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; max-width:1280px; margin:36px auto 0; padding:22px 0 0; border-top:1px solid #ffffff26; font-size:12px; color:#c8d9cc; }
+.site-footer .site-footer-bottom a { color:inherit; text-decoration:none; }
+.site-footer .site-footer-badges { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.site-footer .site-footer-badges a { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:6px 9px; border:1px solid #dce4db; border-radius:7px; background:#fffefa; color:#193b31; }
+.site-footer .site-footer-badges a:hover { background:#eef3ed; border-color:#b59b65; }
+.site-footer .site-footer-badges img { display:block; height:23px; width:auto; max-width:105px; object-fit:contain; }
+@media(max-width:640px) { .site-footer .site-footer-badges { width:100%; } }
+@media(max-width:750px) { body .site-footer { padding:40px 24px 24px; } .site-footer .site-footer-inner { grid-template-columns:1fr 1fr; gap:28px 20px; } .site-footer .site-footer-intro { grid-column:1/-1; } .site-footer .site-footer-intro p { max-width:400px; } }
+@media(max-width:360px) { .site-footer .site-footer-inner { grid-template-columns:1fr; } }
+@media print { .site-footer { display:none !important; } }

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html data-xmas-page="admin" class="pda-noel" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest-admin.json">
 <link rel="apple-touch-icon" href="/icon-192.png">
-<meta name="theme-color" content="#0A0908">
+<meta name="theme-color" content="#123d32">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -19,6 +19,7 @@
 <script src="/vn-font-data.js"></script>
 <script src="/contract-template.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/quill/1.3.7/quill.min.js"></script>
+<link rel="stylesheet" href="/assets/christmas/theme.css?v=20261209">
 </head>
 <body>
 
@@ -57,6 +58,7 @@
     <button class="active" id="mobileTabOverview" onclick="switchTab('overview')">Tổng quan</button>
     <button id="mobileTabServices" onclick="switchTab('services')">Dịch vụ</button>
     <button id="mobileTabProjects" onclick="switchTab('projects')">Showcase</button>
+    <button id="mobileTabUrgent" onclick="switchTab('urgent')">Yêu cầu Hỏa tốc</button>
     <button id="mobileTabAdsorders" onclick="switchTab('adsorders')">Đơn tương tác</button>
     <button id="mobileTabBoost" onclick="switchTab('boost')">Follow & Tương tác</button>
     <button id="mobileTabUsers"    onclick="switchTab('users')">Người dùng</button>
@@ -98,6 +100,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/></svg>
         Showcase
       </a>
+      <a href="javascript:void(0)" class="dash-nav-item" id="navTabUrgent" onclick="switchTab('urgent')">Yêu cầu Hỏa tốc</a>
       <a href="javascript:void(0)" class="dash-nav-item" id="navTabAdsorders" onclick="switchTab('adsorders')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a2 2 0 0 1-3.2 2.4L3 14"/></svg>
         Đơn tương tác
@@ -1479,6 +1482,30 @@
       </div>
     </div>
 
+    <div class="tab-panel" id="tabUrgent">
+      <h2>Yêu cầu Hỏa tốc</h2>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0">
+        <label for="urgentAdminFilter">Trạng thái</label>
+        <select id="urgentAdminFilter">
+          <option value="">Tất cả</option><option value="new">Mới</option>
+          <option value="contacted">Đã liên hệ</option><option value="processing">Đang xử lý</option>
+          <option value="resolved">Đã xử lý</option><option value="cancelled">Đã hủy</option>
+        </select>
+        <button type="button" class="btn btn-sm" data-urgent-refresh>Tải lại</button>
+      </div>
+      <p id="urgentAdminNotice" role="status"></p>
+      <div class="dash-table-wrap">
+        <table class="dash-table" aria-label="Danh sách yêu cầu Hỏa tốc">
+          <thead><tr><th>Mã</th><th>Thời gian</th><th>Dịch vụ</th><th>Khách hàng</th><th>Số điện thoại</th><th>Nội dung</th><th>Trạng thái</th></tr></thead>
+          <tbody id="urgentAdminRows"></tbody>
+        </table>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button type="button" class="btn btn-sm" data-urgent-prev disabled>Trang trước</button>
+        <button type="button" class="btn btn-sm" data-urgent-next disabled>Trang sau</button>
+      </div>
+    </div>
+
     <div class="tab-panel" id="tabAdsorders">
       <div class="dash-top">
         <div>
@@ -2183,7 +2210,8 @@
   <span id="toastMsg">Đã sao chép</span>
 </div>
 
-<script src="script.js?v=20260901-revenue-print"></script>
+<script src="urgent-requests.js"></script>
+<script src="script.js?v=urgent-requests"></script>
 
 <!-- ======================= WALLET ADJUST MODAL ======================= -->
 <div class="modal-overlay" id="walletAdjustOverlay">

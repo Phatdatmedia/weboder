@@ -1,0 +1,157 @@
+/* Phatdatagency / Christmas 2026. Visual layer only; no business status overrides. */
+html.pda-noel {
+ --xmas-green:#123d32; --xmas-red:#862f40; --xmas-gold:#b59b65;
+ --paper:#f7f8f4; --paper-deep:#edf2e9; --surface:#fffefa; --surface-2:#f4f6f0;
+ --surface-soft:#f4f6f0; --ink:#193b31; --ink-deep:#123d32; --ink-soft:#54685d;
+ --line:#d7e2d8; --line-strong:#a8bfb0; --coral:#862f40; --coral-deep:#702337;
+ --coral-tint:#f8edf0; --white:#fffefa; --primary:#123d32; --accent:#862f40;
+ --muted:#5b7065; --soft:#eef3ed; --gold:#b59b65; --gold-dark:#806528;
+ --sidebar:#123d32; --blue:#25654c; --blue-light:#edf4ef;
+ --blue-soft:#edf4ef; --blue-dark:#123d32;
+ --navy:#123d32; --page:#f7f8f4; --text:#193b31; --text-muted:#54685d;
+ --canvas:#102f26; --canvas-mid:#163c30; --canvas-rim:#315b47;
+}
+html.pda-noel body {
+ background-color:#f7f8f4;
+ background-image:url('/assets/christmas/pine-corner.svg');
+ background-position:right top; background-size:310px auto; background-repeat:no-repeat;
+ color:#193b31;
+}
+.pda-noel :is(a,button,input,select,textarea):focus-visible { outline:3px solid #a28747; outline-offset:3px; }
+.pda-noel :is(input,textarea,select) { accent-color:#862f40; }
+.pda-noel :is(.btn-primary,.btn.primary,.btn.gold) { background:#862f40; border-color:#862f40; color:#fffefa; box-shadow:0 4px 12px #862f4014; }
+.pda-noel :is(.btn-primary,.btn.primary,.btn.gold):hover { background:#702337; border-color:#702337; color:#fff; }
+.pda-noel :is(.btn-ghost,.btn.outline) { border-color:#abc0b0; color:#193b31; }
+.pda-noel :is(.btn-ghost,.btn.outline):hover { background:#edf2e9; color:#123d32; }
+.pda-noel :is(.nav,.topbar) { border-top:3px solid #862f40; border-bottom-color:#d7e2d8; }
+.pda-noel :is(.login-box,.auth-card,.modal-card,.start-modal) { background:#fffefa; border-color:#d7e2d8; box-shadow:0 16px 50px #173b3012; }
+.pda-noel :is(.login-box,.auth-card) { background-image:url('/assets/christmas/pine-corner.svg'); background-size:150px auto; background-repeat:no-repeat; background-position:top right; }
+.pda-noel :is(.login-logo,.dash-logo,.dash-brand) .dot { color:#d9bd80; }
+.pda-noel :is(.login-logo,.dash-logo)::after { content:'NOËL'; display:inline-block; margin-left:8px; padding:4px 6px; border:1px solid #b59b6555; border-radius:5px; color:#967834; font:600 9px/1.2 Inter,Arial,sans-serif; letter-spacing:.08em; vertical-align:middle; }
+.pda-noel .dash-logo::after { color:#e7cd96; }
+.pda-noel .field { background:#fffefa; border-color:#d7e2d8; }
+.pda-noel .field:focus { border-color:#567c63; }
+.pda-noel :is(.footer,.services-footer) { background:#10362b; color:#fffefa; }
+
+/* Home, including popup and checkout modal. */
+.pda-noel body.home-navy { --home-ink:#193b31; --home-blue:#123d32; --home-line:#d7e2d8; --home-muted:#54685d; background-color:#fffefa; }
+.pda-noel .home-navy .topbar { background:#fffefa; }
+.pda-noel .home-navy .hero h1 em { color:#862f40; }
+.pda-noel .home-navy .eyebrow { background:#edf2e9; color:#24523b; }
+.pda-noel .home-navy .nav nav a.active { color:#702337; background:#f8edf0; }
+.pda-noel .home-navy .nav nav a.active::after { background:#862f40; }
+.pda-noel .home-navy .nav small { background:#123d32; }
+.pda-noel .home-navy .feature.software { background:#123d32; }
+.pda-noel .home-navy .feature.social { background:#f3f6f4; border:1px solid #bdcfc2; }
+.pda-noel .home-navy .service { background:#fffefa; border-color:#d7e2d8; }
+.pda-noel .home-navy .builder-banner { position:relative; border-color:#a4bca9; background:#fffefa; }
+.pda-noel .home-navy .builder-banner::after { content:''; position:absolute; left:22px; top:-5px; width:16px; height:26px; background:#862f40; clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); pointer-events:none; }
+.pda-noel .home-navy .builder-banner .yellow { background:#123d32; color:#fffefa; }
+.pda-noel .home-navy .mini-browser { border-color:#567d64; background:#f4f6f0; }
+.pda-noel .home-navy .mini-browser strong { color:#70977c; }
+.pda-noel .home-navy .cta { background:#123d32; }
+.pda-noel .home-navy .cta .btn.gold { background:#fffefa; color:#123d32; border-color:#fffefa; }
+.pda-noel .home-navy .steps b { background:#123d32; }
+.pda-noel .home-navy .footer { background:#10362b; }
+.pda-noel .home-navy .socials span { background:#315b47; }
+.pda-noel .home-navy .start-modal { background:#fffefa; }
+.pda-noel .home-navy .notice { background:#edf2e9; }
+.pda-noel .home-navy .ha-action { background:#862f40; }
+.pda-noel .home-navy .home-announcement { background:#fffefa; border-color:#d7e2d8; }
+.xmas-greeting { padding:9px 16px; margin:0; text-align:center; background:#123d32; color:#fffefa; font:500 12px/1.5 Inter,Arial,sans-serif; letter-spacing:.015em; border-bottom:1px solid #b59b6566; }
+.xmas-greeting span { color:#e7cd96; margin-right:9px; }
+
+/* Service catalogue. */
+.pda-noel[data-xmas-page='dat-dich-vu'] { --services-ink:#193b31; --services-blue:#123d32; --services-line:#d7e2d8; }
+.pda-noel .services-hero { background:#edf2e9; }
+.pda-noel :is(.services-catalogue .offer,.checkout-form) { background:#fffefa; border-color:#d7e2d8; }
+.pda-noel .services-catalogue .offer-icon { background:#e5eee5; color:#24523b; }
+.pda-noel :is(.services-builder,.services-contact) { border-color:#a4bca9; }
+.pda-noel .services-contact { background:#123d32; }
+
+/* Account and admin dashboards. Do not recolor semantic payment/error badges. */
+.pda-noel :is(.dash-side,.dash-sidebar) { background-color:#123d32; background-image:url('/assets/christmas/pine-corner.svg'); background-repeat:no-repeat; background-position:right bottom; background-size:200px auto; color:#fffefa; border-right-color:#315b47; }
+.pda-noel :is(.dash-side,.dash-sidebar) .dash-nav-item { color:#d7e7da; }
+.pda-noel :is(.dash-side,.dash-sidebar) .dash-nav-section { color:#a9c7b2; }
+.pda-noel :is(.dash-side,.dash-sidebar) .dash-nav-item.active { background:#862f40; border-color:#b96777; color:#fff; box-shadow:inset 3px 0 #dec487; }
+.pda-noel :is(.dash-side,.dash-sidebar) .dash-nav-item:hover { background-color:#315b47; color:#fff; }
+.pda-noel :is(.dash-side,.dash-sidebar) :is(.dash-back,.dash-user-email,.nav-arrow) { color:#c0d6c5; }
+.pda-noel :is(.dash-side,.dash-sidebar) :is(.dash-nav-item svg,.nav-service-icon) { color:#d4e7d8; }
+.pda-noel .dash-side-account { background:#123d32; }
+.pda-noel :is(.dash-main,.main-content) { background:#f7f8f4; }
+.pda-noel :is(.kpi-card,.dash-stat-card,.chart-card,.dash-table-wrap) { background:#fffefa; border-color:#d7e2d8; }
+.pda-noel .dash-top h1::after { background:#b59b65; }
+.pda-noel :is(.mobile-tabbar,.account-chip,.language-pill) { background:#fffefa; border-color:#d7e2d8; }
+.pda-noel .mobile-tabbar button.active { background:#862f40; color:#fffefa; }
+.pda-noel :is(.account-chip-avatar,.dash-avatar) { background:#dceadd; color:#123d32; }
+.pda-noel .account-chip { color:#193b31; }
+.pda-noel :is(.wallet-hero,.balance-card) { background:#123d32; color:#fffefa; }
+.pda-noel .wallet-hero :is(p,small) { color:#d8e7db; }
+.pda-noel[data-xmas-page='account-locked'] .topbar { background:#123d32; color:#fffefa; }
+.pda-noel[data-xmas-page='account-locked'] .brand-mark { background:#862f40; box-shadow:none; }
+
+/* Showcase retains a dark gallery, with forest canvas. */
+html.pda-noel[data-xmas-page='showcase'] body { background-color:#102f26; color:#fffefa; }
+.pda-noel[data-xmas-page='showcase'] .nav { background:#102f26; border-color:#315b47; }
+.pda-noel[data-xmas-page='showcase'] .hero { background:transparent; }
+.pda-noel[data-xmas-page='showcase'] .btn-ghost-dark { border-color:#789581; color:#f3f4e9; }
+.pda-noel[data-xmas-page='showcase'] .hero h1 em { color:#e7cd96; }
+.pda-noel[data-xmas-page='showcase'] :is(.filter-pill,.nav-link-back,.hero-stat .l) { color:#cfdfd0; }
+.pda-noel[data-xmas-page='showcase'] .filter-pill.active { color:#fffefa; }
+.pda-noel[data-xmas-page='showcase'] .hero-sub { color:#dce7d9; }
+.pda-noel[data-xmas-page='showcase'] .search-input::placeholder,
+.pda-noel[data-xmas-page='showcase'] .search-wrap svg { color:#b5c9b8; }
+.pda-noel[data-xmas-page='showcase'] .project-card { border-color:#315b47; box-shadow:0 10px 32px #071b1640; }
+.pda-noel[data-xmas-page='showcase'] .card-strip { background:linear-gradient(transparent,#102f26f0); }
+.pda-noel[data-xmas-page='showcase'] .featured-project:not([hidden]) { background:#163c30; border-color:#567c63; }
+
+/* Match the account's existing selector specificity, retaining tier layouts. */
+.pda-noel #dashWrap:not(.vip-mode, .private-mode, .cute-mode) .dash-main { background:#f7f8f4; }
+.pda-noel #dashWrap:not(.vip-mode, .private-mode, .cute-mode) .dash-side,
+.pda-noel #dashWrap:is(.vip-mode,.private-mode,.cute-mode) .dash-side {
+ background:#123d32 url('/assets/christmas/pine-corner.svg') no-repeat right bottom / 200px auto;
+ border-color:#315b47;
+}
+.pda-noel #dashWrap:not(.vip-mode, .private-mode, .cute-mode) .dash-nav-item.active,
+.pda-noel #dashWrap:is(.vip-mode,.private-mode,.cute-mode) .dash-nav-item.active { background:#862f40; color:#fffefa; border-color:#b96777; }
+.pda-noel #dashWrap:not(.vip-mode, .private-mode, .cute-mode) .dash-nav-item.active svg { color:#d9e8d9; }
+.pda-noel #dashWrap:not(.vip-mode, .private-mode, .cute-mode) .wallet-hero { background:#123d32; box-shadow:0 12px 28px #123d3218; }
+.pda-noel #dashWrap:not(.vip-mode, .private-mode, .cute-mode) .wallet-hero .wh-label { color:#dce7d9; }
+.pda-noel .account-mfa-dialog { background:#fffefa; border-color:#d7e2d8; color:#193b31; }
+.pda-noel .account-mfa-dialog::backdrop { background:#102f2699; }
+
+/* Builder chrome only. These rules do not enter the editor iframe. */
+.pda-noel[data-xmas-page='builder'] .topbar { background:#123d32; color:#fffefa; }
+.pda-noel[data-xmas-page='builder'] .brand { color:#fffefa; }
+.pda-noel[data-xmas-page='builder'] :is(.sidebar,.projectbar,.editor-palette,.editor-inspector,.bottom-bar) { background:#fffefa; border-color:#d7e2d8; }
+.pda-noel[data-xmas-page='builder'] .side-head { background:#edf2e9; }
+.pda-noel[data-xmas-page='builder'] :is(.gjs-one-bg,.gjs-pn-panel) { background-color:#123d32 !important; }
+.pda-noel[data-xmas-page='builder'] .gjs-two-color { color:#eef3e9 !important; }
+.pda-noel[data-xmas-page='builder'] .gjs-three-bg { background-color:#862f40 !important; }
+.pda-noel[data-xmas-page='builder'] :is(.gjs-four-color,.gjs-four-color-h:hover) { color:#e3c780 !important; }
+.pda-noel[data-xmas-page='builder'] .btn.ghost { background:#fffefa; color:#193b31; }
+.pda-noel[data-xmas-page='builder'] .btn.active { border-color:#862f40; background:#f8edf0; }
+
+/* Redirect bridge, result pages and legal copy. */
+.pda-noel[data-xmas-page='order_smm'] .loader { border-color:#d7e2d8; border-top-color:#862f40; }
+.pda-noel[data-xmas-page='order_smm'] main { border-top:3px solid #b59b65; border-radius:16px; background:#fffefa; max-width:calc(100vw - 32px); }
+.pda-noel[data-xmas-page^='payment-'] .box { width:100%; padding:30px; background:#fffefa; border:1px solid #d7e2d8; border-top:4px solid #b59b65; border-radius:18px; box-shadow:0 12px 36px #123d3210; }
+.pda-noel[data-xmas-page^='payment-'] a.btn { background:#862f40; color:#fffefa; }
+.pda-noel[data-xmas-page='ky-hop-dong'] .contract-paper { background:#fff; color:#171717; }
+
+@media(max-width:750px) {
+ html.pda-noel body { background-size:180px auto; }
+ .xmas-greeting { font-size:11px; padding:8px 14px; }
+ .pda-noel :is(.login-box,.auth-card) { background-size:120px auto; }
+ .pda-noel .login-logo::after { margin-left:5px; font-size:8px; }
+ .pda-noel[data-xmas-page='showcase'] .nav-inner { flex-wrap:wrap; gap:10px; padding:12px 16px; }
+ .pda-noel[data-xmas-page='showcase'] .nav-brand { min-width:0; gap:8px; }
+ .pda-noel[data-xmas-page='showcase'] .nav-actions { flex-wrap:wrap; margin-left:auto; }
+ .pda-noel[data-xmas-page='showcase'] .search-input { width:100%; max-width:100%; }
+ .pda-noel[data-xmas-page='showcase'] :is(.brand-sep,.brand-page) { display:none; }
+}
+@media print {
+ html.pda-noel body { background:#fff !important; color:#000; }
+ .xmas-greeting,.pda-noel .login-logo::after,.pda-noel .dash-logo::after { display:none !important; }
+ .pda-noel .contract-paper { box-shadow:none; border:0; }
+}

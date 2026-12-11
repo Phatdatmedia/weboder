@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html data-xmas-page="showcase" class="pda-noel" lang="vi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,6 +17,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<link rel="stylesheet" href="/assets/christmas/theme.css?v=20261209">
+<meta name="theme-color" content="#123d32">
+<link rel="stylesheet" href="/assets/css/site-footer.css">
 </head>
 <body>
 <!-- ===================== MAINTENANCE MODE OVERLAY ===================== -->
@@ -58,7 +61,7 @@
 <!-- HERO -->
 <header class="hero">
   <div class="hero-eyebrow">Portfolio</div>
-  <h1>Những gì chúng tôi<br>đã <em>tạo ra</em>.</h1>
+  <h1>Dự án <em>đã thực hiện</em>.</h1>
   <p class="hero-sub">Bộ sưu tập các dự án website, công cụ, slide và hồ sơ năng lực — được thiết kế riêng cho từng khách hàng.</p>
   <div class="hero-stats">
     <div class="hero-stat">
@@ -71,6 +74,16 @@
     </div>
   </div>
 </header>
+
+<section class="featured-project" id="featuredProject" aria-label="Dự án nổi bật" hidden>
+  <div>
+    <p class="featured-label">Dự án nổi bật</p>
+    <h2 id="featuredProjectTitle"></h2>
+    <p id="featuredProjectDescription"></p>
+    <button type="button" class="btn btn-primary btn-sm" id="featuredProjectOpen">Xem dự án →</button>
+  </div>
+  <img id="featuredProjectImage" alt="" hidden>
+</section>
 
 <!-- FILTER BAR -->
 <div class="filter-bar" id="filterBar">
@@ -125,12 +138,19 @@
 <div class="toast" id="toast"><span class="t-dot"></span><span id="toastMsg"></span></div>
 
 <!-- FOOTER -->
-<footer>
-  <div class="footer">
-    <p>© 2026 PHATDATAGENCY.</p>
-    <div class="footer-links">
-      <a href="/">Trang chủ</a>
-      <a href="/#lookup">Tra cứu đơn</a>
+<footer class="site-footer" aria-label="Thông tin Phatdatagency">
+  <div class="site-footer-inner">
+    <div class="site-footer-intro"><a class="site-footer-brand" href="/">Phatdatagency<span>.</span></a><p>Giải pháp công nghệ và hỗ trợ tài khoản Facebook.</p><a href="/#contact">Liên hệ tư vấn →</a></div>
+    <div><h2>Dịch vụ</h2><a href="/dat-dich-vu/#thiet-ke-website">Thiết kế website</a><a href="/dat-dich-vu/#phan-mem-ung-dung">Phần mềm &amp; ứng dụng</a><a href="/dat-dich-vu/#mang-xa-hoi">Dịch vụ Facebook</a><a href="/builder/">Website Builder</a></div>
+    <div><h2>Khám phá</h2><a href="/showcase/">Showcase</a><a href="/dat-dich-vu/#bang-gia">Dịch vụ &amp; giá</a><a href="/account/">Tài khoản</a><a href="/tra-cuu-don/">Tra cứu đơn</a></div>
+    <div><h2>Chính sách</h2><a href="/chinh-sach-bao-mat/">Chính sách bảo mật</a><a href="/chinh-sach-dat-coc/">Chính sách đặt cọc</a><a href="/dieu-khoan-dich-vu/">Điều khoản dịch vụ</a></div>
+  </div>
+  <div class="site-footer-bottom">
+    <span>© 2026 Phatdatagency</span>
+    <div class="site-footer-badges" aria-label="Bảo vệ nội dung và kiểm tra CSS">
+      <a href="https://www.dmca.com/compliance/phatdatagency.id.vn"><img src="https://www.dmca.com/img/dmca-compliant-grayscale.png" alt="DMCA Compliant" height="25" loading="lazy"></a>
+      <a href="https://www.dmca.com/Protection/Status.aspx?ID=add8c5bf-f097-4395-a395-030ffe881508"><img src="https://images.dmca.com/Badges/dmca-badge-w200-5x1-11.png?ID=add8c5bf-f097-4395-a395-030ffe881508" alt="DMCA Protected" height="25" loading="lazy"></a>
+      <a href="https://jigsaw.w3.org/css-validator/validator?uri=https%3A%2F%2Fphatdatagency.id.vn%2F"><img src="https://jigsaw.w3.org/css-validator/images/vcss-blue" alt="Kiểm tra CSS bằng W3C" width="70" height="25" loading="lazy"></a>
     </div>
   </div>
 </footer>

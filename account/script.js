@@ -449,6 +449,7 @@ async function handleLogout(){
     try{ await sb.auth.signOut(); } catch{}
   }
   currentUser = null;
+  syncChristmasMember();
   exitDashboard();
   showToast("Đã đăng xuất.");
 }
@@ -460,6 +461,17 @@ async function enterDashboard(){
   const { data } = await sb.auth.getSession();
   const session = data?.session;
   if(!session?.user){ exitDashboard(); return; }
+  try {
+    if (!(await accountMfa.allowDashboard(session))) return;
+  } catch (error) {
+    exitDashboard();
+    const message = document.getElementById("loginErr");
+    message.textContent = "Chưa thể kiểm tra xác thực hai lớp. " + error.message;
+    message.classList.add("show");
+    return;
+  }
+  void accountMfa.refresh();
+
 
   // Lấy thông tin hiển thị từ bảng profiles
   const { data: profile, error: profileError } = await sb
@@ -537,34 +549,12 @@ async function enterDashboard(){
   document.getElementById("notifBell").style.display = "flex";
   loadNotifications();
 
-  // Hội viên Priority/Private -> hiện chào mừng, tự reset lại sau mỗi 3 tiếng.
-  if(currentUser.isPriority){
-    const vipKey = 'tierWelcomeLastShown_' + currentUser.id + '_' + currentUser.accountTier;
-    const lastShown = Number(localStorage.getItem(vipKey) || 0);
-    const THREE_HOURS_MS = 3 * 60 * 60 * 1000;
-    if(Date.now() - lastShown > THREE_HOURS_MS){
-      showVipWelcome(currentUser.name);
-      localStorage.setItem(vipKey, String(Date.now()));
-    }
-  }
+  syncChristmasMember();
 }
 
-function showVipWelcome(name){
-  const overlay = document.getElementById('vipWelcomeOverlay');
-  const isPrivate = currentUser?.accountTier === 'private';
-  document.getElementById('vipWelcomeCrest').textContent = isPrivate ? '◆' : '✦';
-  document.getElementById('vipWelcomeTag').textContent = isPrivate ? 'Hội viên Private' : 'Khách hàng Priority';
-  document.getElementById('vipWelcomeSub').textContent = isPrivate
-    ? 'Đặc quyền Private và trải nghiệm chăm sóc riêng của bạn đã sẵn sàng.'
-    : 'Cảm ơn bạn đã đồng hành. Đặc quyền Priority của bạn đã sẵn sàng.';
-  overlay.classList.toggle('private-welcome', isPrivate);
-  document.getElementById('vipWelcomeName').textContent = 'Chào mừng trở lại, ' + (name || '');
-  overlay.classList.add('show');
-  document.body.style.overflow = 'hidden';
-  setTimeout(() => {
-    overlay.classList.remove('show');
-    document.body.style.overflow = '';
-  }, 2600);
+function syncChristmasMember() {
+  const member = currentUser && { id: currentUser.id, name: currentUser.name, tier: currentUser.accountTier };
+  window.pdaChristmasWelcome?.setMember(member);
 }
 
 /* Escape HTML nhỏ gọn dùng cho tên hiển thị kèm badge (khác với hàm esc() dùng cho text thuần) */
@@ -635,7 +625,7 @@ async function refreshAccountTierState(){
     currentUser.themePreference = ['auto','default','cute'].includes(data.theme_preference) ? data.theme_preference : 'auto';
     applyAccountTierUi();
     renderAccountProfile();
-    if(tierChanged && currentUser.isPriority) showVipWelcome(currentUser.name);
+    if(tierChanged) syncChristmasMember();
   } catch{}
 }
 
@@ -873,16 +863,7 @@ async function handleChangePassword(){
   if(!isConfigured()){ errBox.textContent = "Chưa cấu hình Supabase."; errBox.classList.add("show"); return; }
 
   try{
-    // Xác minh mật khẩu cũ bằng cách thử đăng nhập lại (Supabase không có API verify password riêng)
-    const { error: verifyError } = await sb.auth.signInWithPassword({
-      email: currentUser.email, password: oldP
-    });
-    if(verifyError){
-      errBox.textContent = "Mật khẩu hiện tại không đúng."; errBox.classList.add("show");
-      return;
-    }
-
-    const { error } = await sb.auth.updateUser({ password: newP });
+    const { error } = await sb.auth.updateUser({ password: newP, current_password: oldP });
     if(error){
       errBox.textContent = error.message; errBox.classList.add("show");
       return;
@@ -1069,6 +1050,156 @@ async function handlePushAction(){
     showToast('Lỗi: ' + e.message);
   }
 }
+
+const accountMfa = (() => {
+  const dialog = document.getElementById("accountMfaDialog");
+  const form = dialog.querySelector("form");
+  const selector = form.elements.factor;
+  const codeInput = form.elements.code;
+  const notice = dialog.querySelector("[role=alert]");
+  const status = document.getElementById("accountMfaStatus");
+  const button = document.getElementById("accountMfaEnroll");
+  const submit = form.querySelector("[type=submit]");
+  const cancel = form.querySelector("[type=button]");
+  const qr = dialog.querySelector("img");
+  const key = dialog.querySelector("code");
+  let mode;
+  let pendingFactor = null;
+  let opening = false;
+
+  async function listFactors() {
+    const { data, error } = await sb.auth.mfa.listFactors();
+    if (error) throw error;
+    return data;
+  }
+
+  async function refresh() {
+    button.disabled = true;
+    status.textContent = "Đang kiểm tra trạng thái 2FA…";
+    try {
+      const { totp } = await listFactors();
+      status.textContent = totp.length ? "Đã bật xác thực bằng ứng dụng." : "Chưa bật.";
+      button.disabled = totp.length > 0 || opening;
+      button.hidden = totp.length > 0;
+    } catch {
+      status.textContent = "Chưa tải được trạng thái 2FA.";
+      button.disabled = false;
+    }
+  }
+
+  function show(nextMode, factors, enrollment) {
+    mode = nextMode;
+    form.reset();
+    notice.textContent = "";
+    dialog.querySelector("h2").textContent = enrollment ? "Bật xác thực hai lớp" : "Xác thực đăng nhập";
+    dialog.querySelector("[data-mfa-setup]").hidden = !enrollment;
+    selector.parentElement.hidden = factors.length < 2;
+    selector.replaceChildren(...factors.map((factor, index) => new Option(
+      factor.friendly_name || `Ứng dụng xác thực ${index + 1}`, factor.id
+    )));
+    if (enrollment) {
+      key.textContent = enrollment.totp.secret;
+      const image = enrollment.totp.qr_code;
+      qr.src = image.startsWith("data:image/svg+xml,")
+        ? "data:image/svg+xml," + encodeURIComponent(image.slice("data:image/svg+xml,".length))
+        : image;
+    }
+    if (!dialog.open) dialog.showModal();
+    (factors.length > 1 ? selector : codeInput).focus();
+  }
+
+  async function allowDashboard(session) {
+    const { data, error } = await sb.auth.mfa.getAuthenticatorAssuranceLevel(session.access_token);
+    if (error) throw error;
+    if (data.currentLevel === "aal2" || data.nextLevel !== "aal2") return true;
+    const { totp } = await listFactors();
+    if (!totp.length) throw new Error("Không tìm thấy ứng dụng xác thực cho tài khoản này. Vui lòng liên hệ hỗ trợ.");
+    show("login", totp);
+    return false;
+  }
+
+  button.addEventListener("click", async () => {
+    if (opening) return;
+    opening = true;
+    button.disabled = true;
+    try {
+      const { totp, all } = await listFactors();
+      if (totp.length) { await refresh(); return; }
+      for (const factor of all.filter(item => item.status === "unverified" &&
+        item.factor_type === "totp" && item.friendly_name === "Phatdatagency")) {
+        const { error } = await sb.auth.mfa.unenroll({ factorId: factor.id });
+        if (error) throw error;
+      }
+      const { data, error } = await sb.auth.mfa.enroll({
+        factorType: "totp", issuer: "Phatdatagency", friendlyName: "Phatdatagency"
+      });
+      if (error) throw error;
+      pendingFactor = data.id;
+      show("enroll", [data], data);
+    } catch (error) {
+      status.textContent = "Không thể bắt đầu thiết lập 2FA. " + error.message;
+    } finally {
+      opening = false;
+      button.disabled = false;
+    }
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    notice.textContent = "";
+    submit.disabled = cancel.disabled = true;
+    try {
+      const { error } = await sb.auth.mfa.challengeAndVerify({
+        factorId: selector.value, code: codeInput.value.trim()
+      });
+      if (error) throw error;
+      pendingFactor = null;
+      dialog.close();
+      if (mode === "login") await enterDashboard();
+      else await refresh();
+    } catch (error) {
+      if (dialog.open) {
+        notice.textContent = "Không xác nhận được mã. Kiểm tra mã mới nhất và thử lại.";
+        codeInput.select();
+      } else {
+        showToast(error.message);
+      }
+    } finally {
+      submit.disabled = cancel.disabled = false;
+    }
+  });
+
+  cancel.addEventListener("click", async () => {
+    cancel.disabled = submit.disabled = true;
+    try {
+      if (mode === "login") {
+        const { error } = await sb.auth.signOut({ scope: "local" });
+        if (error) throw error;
+        exitDashboard();
+      } else if (pendingFactor) {
+        await sb.auth.mfa.unenroll({ factorId: pendingFactor });
+        pendingFactor = null;
+      }
+      dialog.close();
+    } catch {
+      notice.textContent = "Không thể hủy lúc này. Vui lòng thử lại.";
+    } finally {
+      cancel.disabled = submit.disabled = false;
+    }
+  });
+  dialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    if (!cancel.disabled) cancel.click();
+  });
+  dialog.addEventListener("close", () => {
+    form.reset();
+    key.textContent = "";
+    qr.removeAttribute("src");
+  });
+  return { allowDashboard, refresh };
+})();
+
 
 (async function init(){
   const inMaintenance = await checkMaintenanceMode();

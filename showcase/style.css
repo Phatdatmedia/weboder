@@ -428,3 +428,45 @@ h1,h2,h3,h4{ font-family: var(--font-display); font-weight:600; line-height:1.08
   .detail-body{ padding:22px 20px 28px; }
   .footer{ flex-direction:column; align-items:flex-start; padding:28px 20px; }
 }
+
+/* Showcase: match the Phatdatagency home palette. */
+:root {
+  --font-display: var(--font-body);
+  --coral: #ffca40;
+  --coral-deep: #f0b72b;
+}
+.nav {
+  background: #221537;
+  border-color: #412564;
+}
+.hero {
+  background: radial-gradient(ellipse at 74% 35%, #57319b, transparent 70%), #25143e;
+}
+.hero h1 { letter-spacing: -.045em; }
+.hero h1 em { color: #e2ccff; }
+.hero-eyebrow, .hero-sub { color: #e8dcf7; }
+.hero-stat .l { color: #cfbee2; }
+.btn-primary, .btn-primary:hover { color: #2f1b00; }
+.filter-pill.active { color: #241536; }
+.project-card {
+  border-color: #513a69;
+  box-shadow: 0 10px 32px #190e265e;
+}
+.project-card:focus-visible {
+  outline: 2px solid #ffca40;
+  outline-offset: 3px;
+}
+.card-strip {
+  background: linear-gradient(transparent, #231533ed);
+}
+.card-title { overflow-wrap: anywhere; }
+.footer { background: #241536; }
+
+.featured-project:not([hidden]) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:24px; width:min(1160px, calc(100% - 36px)); margin:0 auto 24px; border:1px solid #7250a5; border-radius:20px; padding:clamp(18px,4vw,36px); background:radial-gradient(ellipse at 75% 32%,#643cb3,transparent 68%),#302049; }
+.featured-project h2 { margin:7px 0; font-size:clamp(22px,4vw,41px); }
+.featured-label { color:#ffda73; font-size:12px; font-weight:700; }
+#featuredProjectDescription { color:#f2eaff; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+#featuredProjectOpen { margin-top:15px; }
+#featuredProjectImage:not([hidden]) { width:100%; aspect-ratio:16/9; object-fit:cover; border-radius:12px; }
+#featuredProjectImage[hidden] { display:none; }
+@media (max-width:610px) { .featured-project:not([hidden]) { grid-template-columns:1fr; } }

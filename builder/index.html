@@ -1,0 +1,35 @@
+<!doctype html>
+<html data-xmas-page="builder" class="pda-noel" lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Website Builder — Phatdatagency</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/grapesjs/dist/css/grapes.min.css">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://unpkg.com/grapesjs"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<link rel="stylesheet" href="/assets/christmas/theme.css?v=20261209">
+<meta name="theme-color" content="#123d32">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/">Phatdatagency<span>.</span></a><div class="top-actions"><a href="/account/">Tài khoản</a><button id="logoutBtn" class="btn ghost">Đăng xuất</button></div></header>
+<main id="authState" class="center-state"><div class="panel auth-panel"><div class="eyebrow">PHATDATAGENCY BUILDER</div><h1>Đăng nhập để tiếp tục</h1><p>Hãy đăng nhập bằng tài khoản Phatdatagency hiện tại để quản lý website của bạn.</p><a class="btn primary" href="/account/">Đến trang đăng nhập</a></div></main>
+<main id="app" class="app hidden">
+<aside class="sidebar">
+  <div class="side-head"><div><div class="eyebrow">KHÔNG GIAN LÀM VIỆC</div><h2>Website của tôi</h2></div><button id="newSiteBtn" class="btn primary small">+ Tạo mới</button></div>
+  <div id="siteList" class="site-list"><div class="muted">Đang tải dự án…</div></div>
+  <div class="side-foot"><div class="price-note"><b>Giá thiết kế</b><span>Trang đầu: 100.000đ</span><span>Mỗi trang thêm: +100.000đ</span><span>Xuất mã nguồn: +150% giá thiết kế</span></div><p>Phần kết nối tên miền được tiếp nhận riêng và xác nhận phí trước khi thực hiện.</p></div>
+</aside>
+<section class="workspace">
+  <div class="projectbar"><div class="project-name"><input id="siteName" value="Website chưa đặt tên" aria-label="Tên website"><span id="saveState" class="save-state">Chưa lưu</span></div><div class="toolbar"><button id="addPageBtn" class="btn ghost">+ Trang</button><select id="pageSelect" aria-label="Chọn trang"></select><button id="deletePageBtn" class="btn ghost">Xóa trang</button><button id="deviceDesktop" class="btn ghost active">Desktop</button><button id="deviceMobile" class="btn ghost">Mobile</button><button id="saveBtn" class="btn ghost">Lưu</button><button id="previewBtn" class="btn ghost">Xem trước</button><button id="checkoutBtn" class="btn primary">Thanh toán</button></div></div>
+  <div class="editor-wrap"><aside class="editor-palette"><div class="palette-title">THÀNH PHẦN</div><div id="gjs-blocks"></div></aside><div id="gjs"></div><aside class="editor-inspector"><div class="palette-title">CHỈNH SỬA</div><div id="gjs-styles"></div><div id="gjs-traits"></div></aside></div>
+  <div class="bottom-bar"><div id="pageCount">1 trang · 100.000đ</div><div class="bottom-actions"><button id="domainBtn" class="btn ghost">Kết nối tên miền</button><button id="exportBtn" class="btn primary">Xuất mã nguồn</button></div></div>
+</section>
+</main>
+<div id="modal" class="modal hidden"><div class="modal-card"><button id="modalClose" class="close">×</button><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="script.js"></script>
+</body></html>

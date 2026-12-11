@@ -1,0 +1,44 @@
+.vip-welcome-overlay{
+  position:fixed; inset:0; z-index:3000;
+  background:radial-gradient(circle at 50% 30%, #1a1710 0%, #000 75%);
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none; transition:opacity .5s ease;
+}
+.vip-welcome-overlay.show{ opacity:1; pointer-events:auto; }
+.vip-welcome-inner{ text-align:center; transform:translateY(14px); opacity:0; transition:all .7s cubic-bezier(.2,.8,.3,1.1); }
+.vip-welcome-overlay.show .vip-welcome-inner{ transform:translateY(0); opacity:1; }
+.vip-welcome-crest{ font-size:38px; margin-bottom:18px; filter:drop-shadow(0 0 14px rgba(232,200,126,.55)); }
+.vip-welcome-tag{
+  font-family:var(--font-mono); font-size:11px; letter-spacing:.22em; text-transform:uppercase;
+  color:#B8952E; margin-bottom:14px;
+}
+.vip-welcome-name{
+  font-family:var(--font-display); font-size:34px; color:#F3E9C9;
+  background:linear-gradient(120deg,#E8C87E,#FFF6DC,#B8952E);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:10px;
+}
+.vip-welcome-sub{ font-size:13.5px; color:#8A805F; max-width:340px; margin:0 auto; line-height:1.6; }
+.vip-welcome-line{ width:64px; height:1px; background:linear-gradient(90deg,transparent,#B8952E,transparent); margin:22px auto; }
+
+.vip-welcome-overlay.private-welcome{
+  background:
+    radial-gradient(circle at 17% 18%,rgba(200,169,110,.19),transparent 28%),
+    radial-gradient(circle at 82% 78%,rgba(125,101,61,.18),transparent 30%),
+    linear-gradient(145deg,#F5EFE3,#D7C8AC);
+}
+.vip-welcome-overlay.private-welcome::before{
+  content:"◆"; position:absolute; font-size:min(46vw,620px); line-height:1; color:rgba(112,87,47,.035); transform:rotate(12deg);
+}
+.vip-welcome-overlay.private-welcome .vip-welcome-crest{ color:#8D6D31; filter:drop-shadow(0 7px 16px rgba(102,77,34,.22)); }
+.vip-welcome-overlay.private-welcome .vip-welcome-tag{ color:#755923; border-color:#B99A5E; background:rgba(255,252,244,.62); }
+.vip-welcome-overlay.private-welcome .vip-welcome-name{ color:#2C271F; }
+.vip-welcome-overlay.private-welcome .vip-welcome-line{ background:linear-gradient(90deg,transparent,#9C7940,transparent); }
+.vip-welcome-overlay.private-welcome .vip-welcome-sub{ color:#746A5C; }
+
+.vip-welcome-inner { padding: 20px; }
+.vip-welcome-name { -webkit-text-fill-color: initial; background: none; }
+.vip-welcome-overlay { z-index: 10050; }
+@media (prefers-reduced-motion: reduce) {
+  .vip-welcome-overlay, .vip-welcome-inner { transition: none; }
+}
