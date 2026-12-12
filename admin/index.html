@@ -63,6 +63,7 @@
     <button id="mobileTabBoost" onclick="switchTab('boost')">Follow & Tương tác</button>
     <button id="mobileTabUsers"    onclick="switchTab('users')">Người dùng</button>
     <button id="mobileTabAppeals" onclick="switchTab('appeals')">Kháng nghị <span class="nav-count-badge" id="appealMobileBadge" hidden>0</span></button>
+    <button type="button" onclick="location.href='/cong-dong/#duyet'">Duyệt cộng đồng</button>
     <button id="mobileTabLivechat" onclick="switchTab('livechat')">Live Chat</button>
     <button id="mobileTabSocial" onclick="switchTab('social')">Chăm sóc MXH</button>
     <button id="mobileTabMarketing" onclick="switchTab('marketing')">Marketing</button>
@@ -120,6 +121,7 @@
         Kháng nghị tài khoản
         <span class="nav-count-badge" id="appealNavBadge" hidden>0</span>
       </a>
+      <a href="/cong-dong/#duyet" class="dash-nav-item">Duyệt cộng đồng</a>
       <a href="javascript:void(0)" class="dash-nav-item" id="navTabLivechat" onclick="switchTab('livechat')">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
         Live Chat
@@ -393,6 +395,9 @@
         <button class="quick-link-card" onclick="switchTab('partners')">
           <span class="ql-icon">🤝</span><span class="ql-label">Đối tác & CTV</span><span class="ql-sub">Ghi nhận thanh toán</span>
         </button>
+        <a class="quick-link-card" href="/cong-dong/#duyet">
+          <span class="ql-icon" aria-hidden="true">✓</span><span class="ql-label">Duyệt bài cộng đồng</span><span class="ql-sub">Xem bài đang chờ duyệt</span>
+        </a>
         <button class="quick-link-card" onclick="switchTab('livechat')">
           <span class="ql-icon">💬</span><span class="ql-label">Live Chat</span><span class="ql-sub">Trả lời khách hàng</span>
         </button>

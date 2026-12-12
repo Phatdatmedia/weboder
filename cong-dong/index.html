@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi" class="pda-noel">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cộng đồng | Phatdatagency</title>
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/home-v4.css">
+  <link rel="stylesheet" href="/assets/christmas/theme.css?v=20261209">
+  <link rel="stylesheet" href="style.css?v=avatars">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <script defer src="script.js?v=avatars"></script>
+</head>
+<body class="community-page">
+  <header class="topbar"><div class="wrap nav">
+    <a class="brand" href="/"><span class="brandmark" aria-hidden="true">P</span> Phatdatagency<span>.</span></a>
+    <nav aria-label="Điều hướng"><a href="/">Trang chủ</a><a href="/dat-dich-vu/">Dịch vụ</a><a class="active" aria-current="page" href="/cong-dong/">Cộng đồng</a></nav>
+    <a href="/account/" class="btn outline">Tài khoản</a>
+  </div></header>
+  <div class="community-heading"><div class="wrap"><div class="community-heading-copy"><h1>Cộng đồng</h1>
+      <p>Chia sẻ kinh nghiệm, đặt câu hỏi và góp ý về website, thiết kế và kinh doanh online.</p></div>
+    <button id="communityOwnToggle" class="btn outline" type="button" aria-controls="communityOwn" aria-expanded="false" hidden>Bài của tôi</button>
+  </div></div>
+  <main class="wrap community-main">
+    <section class="community-card community-profile" id="communityProfile" aria-labelledby="communityMemberName" hidden>
+      <div class="community-profile-cover"></div>
+      <div class="community-profile-main">
+        <span class="community-avatar" id="communityMemberAvatar" aria-hidden="true"></span>
+        <div><h2 id="communityMemberName">Hồ sơ thành viên</h2><p id="communityMemberFollowers"></p></div>
+        <button class="btn gold" id="communityFollow" type="button" aria-pressed="false" hidden>Theo dõi</button>
+      </div>
+      <form id="communityAvatarForm" hidden>
+        <label>Ảnh đại diện <input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" required></label>
+        <button type="submit" class="btn outline">Cập nhật ảnh</button>
+        <p id="communityAvatarStatus" role="status"></p>
+      </form>
+      <p id="communityProfileStatus" role="status"></p>
+      <a href="/cong-dong/">← Về bảng tin</a>
+    </section>
+    <section class="community-timeline" aria-label="Bảng tin">
+    <p id="communityLogin"><a href="/account/">Đăng nhập để đăng bài và bình luận.</a></p>
+    <form id="communityPost" class="community-card" hidden>
+      <div class="community-compose">
+        <span class="community-avatar" id="communityComposerAvatar" aria-hidden="true"></span>
+        <textarea name="body" aria-label="Nội dung bài viết" maxlength="3000" rows="2" placeholder="Bạn muốn chia sẻ điều gì?" required></textarea>
+      </div>
+      <div class="community-compose-actions">
+        <button class="btn outline community-photo" type="button" id="communityPhoto">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1"/><path d="m3 17 5-4 4 3 4-5 5 5"/></svg>Thêm ảnh
+        </button>
+        <input name="image" type="file" aria-label="Ảnh đính kèm" accept="image/jpeg,image/png,image/webp" hidden>
+        <span id="communityPhotoName" hidden></span>
+        <span>Bài sẽ hiển thị sau khi được duyệt.</span>
+        <button class="btn gold">Đăng bài</button>
+      </div>
+      <p id="communityPostStatus" role="status"></p>
+    </form>
+    <button class="btn outline" id="communityModerate" type="button" hidden>Bài chờ duyệt</button>
+    <button class="btn outline" id="communityReports" type="button" hidden>Báo cáo bài viết</button>
+    <p id="communityActionStatus" role="status"></p>
+    <p id="communityStatus" role="status">Đang tải bài viết…</p>
+    <div id="communityFeed"></div>
+    <button class="btn outline" id="communityMore" type="button" hidden>Xem thêm bài</button>
+    </section>
+    <aside class="community-side">
+      <section class="community-card community-topics">
+        <h2>Chủ đề đang thảo luận</h2>
+        <div class="community-topic-list" aria-label="Lọc bài theo chủ đề">
+          <button type="button" data-topic="website" aria-pressed="false">Thiết kế website</button>
+          <button type="button" data-topic="giao diện" aria-pressed="false">Giao diện &amp; trải nghiệm</button>
+          <button type="button" data-topic="nội dung" aria-pressed="false">Nội dung &amp; hình ảnh</button>
+          <button type="button" data-topic="kinh doanh" aria-pressed="false">Kinh doanh online</button>
+          <button type="button" data-topic="tối ưu" aria-pressed="false">Tối ưu website</button>
+        </div>
+      </section>
+      <section class="community-card community-own" id="communityOwn" hidden>
+        <h2>Bài của tôi</h2>
+        <a id="communityOwnProfile" href="/cong-dong/">Hồ sơ của tôi</a>
+        <div id="communityOwnList" aria-live="polite"></div>
+      </section>
+    </aside>
+  </main>
+  <dialog class="community-card community-action-dialog" id="communityActionDialog" aria-labelledby="communityDialogTitle">
+    <form id="communityActionForm">
+      <h2 id="communityDialogTitle"></h2>
+      <label><span id="communityDialogLabel"></span><textarea name="body" required rows="5"></textarea></label>
+      <div>
+        <button class="btn outline" type="button" id="communityDialogCancel">Hủy</button>
+        <button class="btn gold" type="submit" id="communityDialogSubmit"></button>
+      </div>
+      <p id="communityDialogStatus" role="status"></p>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -4,7 +4,7 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
 const routes = [
-  "assets", "tra-cuu-don", "account", "ad", "admin", "builder", "dat-dich-vu", "chinh-sach-bao-mat", "chinh-sach-dat-coc",
+  "assets", "cong-dong", "tra-cuu-don", "account", "ad", "admin", "builder", "dat-dich-vu", "chinh-sach-bao-mat", "chinh-sach-dat-coc",
   "dieu-khoan-dich-vu", "home", "ky-hop-dong", "order_smm", "payment-cancel",
   "payment-success", "showcase", "web3"
 ];

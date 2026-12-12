@@ -54,6 +54,8 @@ const panel = document.getElementById("chatPanel");
 const config = window.pdaServiceConfig;
 let regular, guest, sb;
 let supportInvoker = toggle;
+const startButton = document.getElementById("homeChatStart");
+const startError = document.getElementById("chatStartErr");
 function isBackendConfigured() { return Boolean(sb); }
 
 function showChannels(visible) {
@@ -69,6 +71,7 @@ function openLiveChat(event) {
     regular ||= window.supabase.createClient(config.url, config.key);
     guest ||= window.supabase.createClient(config.url, config.key, {auth:{storageKey:"pda-home-chat-guest"}});
     sb ||= regular;
+    startError.classList.remove("show");
   }
   toggleChatPanel();
   document.getElementById("homeChatClose").focus();
@@ -121,7 +124,11 @@ function toggleChatPanel(){
   panel.hidden = !chatPanelOpen;
   if(chatPanelOpen){
     document.getElementById('chatFabBadge').hidden = true;
-    if(!chatWidgetInited){ chatWidgetInited = Boolean(sb); initChatWidget(); }
+    if(!chatWidgetInited){
+      chatWidgetInited = Boolean(sb);
+      startButton.disabled = true;
+      void initChatWidget().finally(() => { startButton.disabled = !sb; });
+    }
   }
 }
 
@@ -279,8 +286,4 @@ async function sendChatMessage(){
     document.getElementById('chatPanelSub').textContent = 'Chưa gửi được tin nhắn. Vui lòng thử lại.';
   }
 }
-document.getElementById('chatInputMsg').addEventListener('keydown', (e) => {
-  if(e.key === 'Enter') sendChatMessage();
-});
-
 })();

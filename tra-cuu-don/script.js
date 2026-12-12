@@ -37,7 +37,8 @@
         ? [order.order_code || code, order.service_type, order.status].filter(Boolean).join(" · ")
         : "Không tìm thấy đơn theo mã này.";
     } catch {
-      status.textContent = "Chưa tra cứu được. Vui lòng thử lại sau.";
+      status.textContent = form.elements.code.value.trim().toUpperCase() === code
+        ? "Chưa tra cứu được. Vui lòng thử lại sau." : "";
     } finally {
       submit.disabled = false;
     }
